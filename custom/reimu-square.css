@@ -61,7 +61,7 @@ body:has(#vn-library) #main {max-width:100%;margin-inline:auto}
 #vn-library :is(input,select) {color:var(--color-default)}
 @media(min-width:901px) {
   .square-reimu-home #header-nav {inset:clamp(16px,4vh,38px) max(24px,calc((100vw - 1300px)/2)) auto auto;border:1px solid var(--bun-border);border-radius:10px}
-  .square-reimu-home #content.sidebar-left {display:grid;grid-template-columns:minmax(190px,250px) minmax(0,1fr);grid-template-areas:"side main";gap:14px;width:min(76%,990px);margin-left:auto;margin-right:max(20px,calc((100vw - 1300px)/2));min-height:55svh}
+  .square-reimu-home #content.sidebar-left {display:grid;grid-template-columns:minmax(190px,250px) minmax(0,1fr);grid-template-areas:"side main";gap:14px;width:min(calc(100% - 40px),990px);margin-inline:auto;min-height:55svh}
   .square-reimu-home #content #main {grid-area:main;width:auto;max-width:none;margin:0;padding:0}
   .square-reimu-home #content #sidebar {display:block;grid-area:side;width:auto;min-width:0;margin:0}
 }
