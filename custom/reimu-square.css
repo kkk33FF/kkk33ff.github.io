@@ -208,3 +208,18 @@ body:has(.patch-library) #main {max-width:100%;margin-inline:auto}
 .square-profile-contacts .square-contact-icon:hover,.square-profile-contacts .square-contact-icon[aria-expanded=true] {background:#aacbed33;color:#fff}
 .square-contact-email {max-width:100%;margin:0 8px 12px;padding:5px 8px;border:1px solid #aacbed55;border-radius:6px;color:#d6e7ff;font-size:.75rem;overflow-wrap:anywhere;user-select:text}
 .square-contact-email[hidden] {display:none}
+.article-entry .square-photo-group {display:flex;flex-direction:column;gap:12px;margin:1.4em auto;width:100%;max-width:100%}
+.article-entry .square-photo-group > p {margin:0;max-width:none;width:var(--photo-width,100%)}
+.article-entry .square-photo-group img {display:block;width:100%;height:auto;margin:0}
+.article-entry .square-photo-group.photo-center {align-items:center}
+.article-entry .square-photo-group.photo-left {align-items:flex-start}
+.article-entry .square-photo-group.photo-right {align-items:flex-end}
+.article-entry .square-photo-group.photo-row {flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+.article-entry .square-photo-group.photo-row > p {flex:0 1 calc(var(--photo-width,50%) - 12px)}
+.article-entry .photo-w-100 {--photo-width:100%}
+.article-entry .photo-w-75 {--photo-width:75%}
+.article-entry .photo-w-50 {--photo-width:50%}
+.article-entry .photo-w-33 {--photo-width:33.333%}
+.article-entry .photo-w-25 {--photo-width:25%}
+.article-entry .square-photo-group > img {width:var(--photo-width,100%);max-width:100%}
+.article-entry .square-photo-group.photo-row > img {flex:0 1 calc(var(--photo-width,50%) - 12px);min-width:0}
