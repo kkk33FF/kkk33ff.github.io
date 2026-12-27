@@ -61,7 +61,7 @@ body:has(#vn-library) #main {max-width:100%;margin-inline:auto}
 #vn-library :is(input,select) {color:var(--color-default)}
 @media(min-width:901px) {
   .square-reimu-home #header-nav {inset:clamp(16px,4vh,38px) max(24px,calc((100vw - 1300px)/2)) auto auto;border:1px solid var(--bun-border);border-radius:10px}
-  .square-reimu-home #content.sidebar-left {display:grid;grid-template-columns:minmax(190px,250px) minmax(0,1fr);grid-template-areas:"side main";gap:14px;width:min(calc(100% - 40px),990px);margin-inline:auto;min-height:55svh}
+  .square-reimu-home #content.sidebar-left {display:grid;grid-template-columns:minmax(190px,232px) minmax(0,1fr);grid-template-areas:"side main";gap:14px;width:min(calc(100% - 40px),1060px);margin-inline:auto;min-height:55svh}
   .square-reimu-home #content #main {grid-area:main;width:auto;max-width:none;margin:0;padding:0}
   .square-reimu-home #content #sidebar {display:block;grid-area:side;width:auto;min-width:0;margin:0}
 }
@@ -218,8 +218,20 @@ body:has(.patch-library) #main {max-width:100%;margin-inline:auto}
 .article-entry .square-photo-group.photo-row > p {flex:0 1 calc(var(--photo-width,50%) - 12px)}
 .article-entry .photo-w-100 {--photo-width:100%}
 .article-entry .photo-w-75 {--photo-width:75%}
+.article-entry .photo-w-75:not(.photo-row) > :is(p,img) {max-width:640px}
 .article-entry .photo-w-50 {--photo-width:50%}
 .article-entry .photo-w-33 {--photo-width:33.333%}
 .article-entry .photo-w-25 {--photo-width:25%}
 .article-entry .square-photo-group > img {width:var(--photo-width,100%);max-width:100%}
 .article-entry .square-photo-group.photo-row > img {flex:0 1 calc(var(--photo-width,50%) - 12px);min-width:0}
+
+.article-entry .square-photo-group.photo-thumb {flex-flow:row wrap;justify-content:center;align-items:center}
+.article-entry .photo-thumb > :is(p,a,img) {flex:0 1 340px;width:340px;max-width:100%;min-width:0;margin:0}
+.article-entry .photo-thumb img {width:100%;height:auto;max-height:380px;object-fit:contain;border-radius:8px;cursor:zoom-in}
+.square-photo-viewer {padding:0;border:0;background:transparent;color:white;max-width:94vw;max-height:94dvh;overflow:visible}
+.square-photo-viewer::backdrop {background:#050b17e8}
+.square-photo-viewer img {display:block;max-width:94vw;max-height:88dvh;object-fit:contain}
+.square-photo-viewer button {position:absolute;right:8px;top:8px;padding:6px 12px;border:1px solid #ffffff60;border-radius:8px;background:#111b2c;color:white;cursor:pointer}
+
+.square-card-photos {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.square-card-photos img {display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:7px;border:1px solid var(--bun-border)}

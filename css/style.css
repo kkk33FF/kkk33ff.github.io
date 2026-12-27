@@ -46,7 +46,7 @@
   --cursor-default: default;
   --cursor-pointer: pointer;
   --cursor-text: text;
-  --footer-icon: url("../custom/square-mark.svg");
+  --footer-icon: url("../images/taichi.png");
   --sponsor-icon: url("../images/taichi.png");
   --top-icon: url("../images/taichi.png");
   --shadow-meta: 0 1px 3px var(--color-meta-shadow), 0 5px 16px var(--color-meta-shadow);
