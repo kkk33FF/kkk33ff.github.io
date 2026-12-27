@@ -235,3 +235,17 @@ body:has(.patch-library) #main {max-width:100%;margin-inline:auto}
 
 .square-card-photos {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
 .square-card-photos img {display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:7px;border:1px solid var(--bun-border)}
+
+.patch-platform-nav,.patch-actions {display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.patch-platform-nav {margin:0 0 18px}
+.article-entry :is(.patch-platform-nav a,.patch-official) {display:inline-flex;gap:8px;align-items:center;border:1px solid var(--bun-border);border-radius:8px;padding:8px 12px;text-decoration:none}
+.article-entry .patch-platform-nav span {opacity:.75;font-size:.82em}
+.article-entry .patch-section-title {margin:0;scroll-margin-top:85px}
+.patch-actions {justify-content:flex-end}
+@media(max-width:600px) {.patch-actions {justify-content:flex-start}}
+
+.patch-platform {flex-wrap:wrap}
+.patch-platform .patch-kind-human {color:#c2ebd9;background:#5dc99a24}
+.patch-platform .patch-kind-port {color:#e2d4ff;background:#b096ec26}
+.patch-gallery.patch-gallery-single {grid-template-columns:minmax(0,560px);justify-content:center}
+.article-entry .patch-gallery-single img.patch-screenshot {aspect-ratio:960/590;height:auto}
