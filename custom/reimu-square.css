@@ -247,5 +247,8 @@ body:has(.patch-library) #main {max-width:100%;margin-inline:auto}
 .patch-platform {flex-wrap:wrap}
 .patch-platform .patch-kind-human {color:#c2ebd9;background:#5dc99a24}
 .patch-platform .patch-kind-port {color:#e2d4ff;background:#b096ec26}
-.patch-gallery.patch-gallery-single {grid-template-columns:minmax(0,560px);justify-content:center}
-.article-entry .patch-gallery-single img.patch-screenshot {aspect-ratio:960/590;height:auto}
+
+.patch-platform .patch-kind-ai {color:#ffe2ac;background:#ffcb6726}
+.article-entry .patch-project .patch-note {max-width:none;margin:0;color:#b7d3f2;font-size:.9rem}
+
+.article-entry :is(#hakuoki-3d,#days-of-memories-2) img.patch-screenshot {object-fit:contain;background:#0a1628}
