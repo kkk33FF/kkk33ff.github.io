@@ -1,51 +1,82 @@
-.patch-shelf {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 155px), 1fr));
-  align-items: start;
-  gap: clamp(14px, 2.5vw, 26px);
-  padding: 20px clamp(14px, 3vw, 30px) 24px;
-  margin-bottom: 28px;
-  border: 1px solid #a7cfff2e;
-  border-bottom: 6px solid #769bcf66;
-  border-radius: 12px;
-  background: linear-gradient(180deg, #101d31a6, #283f60bb);
-  box-shadow: 0 12px 24px #070f2066;
-}
-.patch-box { min-width: 0; scroll-margin-top: 5rem; }
-.patch-box > summary { display: block; cursor: pointer; list-style: none; }
-.patch-box > summary::-webkit-details-marker { display: none; }
-.patch-box > summary:focus-visible { outline: 2px solid #b2dcff; outline-offset: 5px; }
+.patch-shelves {min-width:0;grid-template-columns:minmax(0,1fr)}
+
+.patch-box {display:block;padding:0;border:0;background:none;cursor:pointer;perspective:800px;font:inherit;min-width:0}
 .patch-box-sleeve {
-  display: grid;
-  grid-template-rows: auto 1fr;
-  aspect-ratio: 3 / 4;
-  overflow: hidden;
-  background: #142943;
-  border: 1px solid #b4dafa66;
-  border-left: 5px solid #729aca;
-  border-radius: 5px 9px 9px 5px;
-  box-shadow: 4px 8px 12px #09162899;
-  transition: transform 180ms ease;
+ display:flex;flex-direction:column;justify-content:space-between;position:relative;
+ aspect-ratio: .73;background-size:cover;background-position:center;
+ border:3px solid #327ccb;border-radius:5px 9px 9px 5px;
+ box-shadow:0 10px 10px -4px #020918bb,inset 2px 0 #ffffff88;
+ transform-style:preserve-3d;transform-origin:0 0;
+ color:white;text-align:left;font:600 16px/1.35 system-ui;
 }
-.patch-box > summary:hover .patch-box-sleeve { transform: translateY(-4px); }
-.patch-box-platform {
-  padding: 6px 9px;
-  color: #e1efff;
-  background: #162e50;
-  font-size: .75rem;
-  font-weight: 700;
+.patch-box .patch-box-sleeve {transform:rotateY(-24deg);transition:transform .4s,opacity .25s}
+.patch-box-sleeve:before {content:attr(data-platform);padding:5px 10px;background:linear-gradient(110deg,#082b77,#168ae0);font:italic bold 13px/1.2 system-ui;letter-spacing:.06em;border-radius:2px 5px 0 0}
+.patch-box-sleeve:after {content:"";position:absolute;inset:-2px auto -2px -2px;width:19px;transform-origin:left;transform:rotateY(90deg);background:linear-gradient(90deg,#14397b,#4482bb 70%,#102654);border-radius:3px}
+.patch-box-sleeve span {padding:38px 9px 10px;background:linear-gradient(transparent,#061332ee 68%);text-shadow:0 1px 4px #001635;overflow-wrap:anywhere}
+.patch-box:is(:hover,:focus-visible) .patch-box-sleeve {transform:translateY(-12px) translateZ(42px) rotateY(-6deg)}
+.patch-box.taken {opacity:.15}
+body:has(.patch-drawer[open]) {overflow:hidden}
+dialog.patch-drawer {position:fixed;inset:0;margin:auto;width:min(94vw,1050px);max-height:90dvh;padding:24px;border:1px solid #a3d3ff55;border-radius:16px;background:#142945;color:white;box-sizing:border-box;overflow:visible}
+.patch-drawer[open] {display:grid;grid-template-columns:23% minmax(0,1fr);align-items:center;gap:24px}
+.patch-drawer::backdrop {background:#031126ba;backdrop-filter:blur(6px)}
+.patch-drawer>button {position:absolute;right:6px;top:4px;background:none;color:white;font-size:22px;cursor:pointer;border:none}
+.patch-drawer .patch-project {max-height:78dvh;overflow:auto;box-sizing:border-box}
+.patch-drawer .patch-project-header {flex-wrap:wrap}
+@media(max-width:720px){
+
+ .patch-box-sleeve {font-size:13px}
+ .patch-drawer[open] {grid-template-columns:100%;gap:10px;padding:14px}
+ .patch-drawer .patch-box-sleeve {width:min(110px,15dvh);margin:auto}
+ .patch-drawer .patch-project {max-height:59dvh}
 }
-.article-entry .patch-box-sleeve img {
-  width: 100%; height: 100%; min-height: 0; margin: 0;
-  object-fit: cover; object-position: center;
+@media(prefers-reduced-motion:reduce){.patch-box .patch-box-sleeve{transition:none}}
+dialog.patch-drawer.article-entry[open]{display:grid!important;grid-template-columns:23% minmax(0,1fr)!important}dialog.patch-drawer>.patch-box-sleeve{width:100%;min-width:0;box-sizing:border-box} @media(max-width:720px){dialog.patch-drawer.article-entry[open]{grid-template-columns:100%!important}dialog.patch-drawer>.patch-box-sleeve{width:min(110px,15dvh)}}
+dialog.patch-drawer::before,dialog.patch-drawer::after{display:none!important;content:none!important}dialog.patch-drawer>.patch-box-sleeve{grid-area:1/1}dialog.patch-drawer>.patch-project{grid-area:1/2}@media(max-width:720px){dialog.patch-drawer>.patch-project{grid-area:2/1}}
+.patch-box-sleeve.original-jacket{aspect-ratio: .78;background-repeat:no-repeat}.original-jacket:before,.original-jacket span{display:none}.original-jacket.ds-case{aspect-ratio:500/451;border-color:#444}.patch-shelf{align-items:end}.patch-box-sleeve:not(.original-jacket){aspect-ratio:.78}
+
+.patch-box .original-jacket {border:2px solid #3874ab;box-shadow:inset 2px 0 1px #ffffff77,inset -2px 0 2px #00113366,3px 6px 8px #020914aa;box-sizing:border-box}
+.patch-box .ds-case {border-color:#454952}
+
+#patch-windows + .patch-shelf .original-jacket {border-color:#243143}
+.patch-box .original-jacket:before {display:block;content:"";position:absolute;inset:0;padding:0;background:linear-gradient(110deg,#ffffff22,transparent 30%,transparent 70%,#fff1);border-radius:inherit}
+.patch-box .original-jacket:after {width:12px}
+.case-slot .patch-box .patch-box-sleeve:after,.case-slot .case-rim{content:"";position:absolute;display:block;background:linear-gradient(to bottom,#fff5,transparent 25%,#0004 47%,#fff3 60%,#0004),var(--edge);border-radius:2px}
+.case-slot .case-rim{left:-1px;right:-1px;top:-1px;height:var(--thick);transform-origin:top;transform:rotateX(-90deg)}
+.case-slot .patch-box .patch-box-sleeve:after{left:auto;right:calc(-1 * var(--thick) - 1px);top:-1px;bottom:-1px;width:var(--thick);background:linear-gradient(90deg,#0004,#ffffff30 25%,#0007 46%,#fff2 60%,#0006),var(--edge);transform-origin:left;transform:rotateY(90deg)}
+.patch-library.patch-shelves{display:block;position:relative;isolation:isolate;overflow:hidden;margin:16px auto;width:100%;max-width:900px;--size:clamp(125px,16vw,174px);--gap:calc(var(--size)*1.06);height:calc(var(--gap)*3.5);--edge:#307ac0;--thick:12px;user-select:none;mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+.patch-shelves .patch-section-title{position:absolute;top:0;height:0;overflow:hidden;margin:0!important;padding:0!important;border:none!important;scroll-margin-top:120px}
+#patch-windows+.patch-shelf,#patch-ds+.patch-shelf{--edge:#485664}
+#patch-3ds+.patch-shelf{--edge:#adb7c4}
+.case-slot{position:absolute;left:0;right:10%;top:50%;height:var(--gap);transform:translateY(calc(-50% + var(--offset)*100%));transition:transform .48s cubic-bezier(.23,.77,.2,1),opacity .34s}
+.case-slot .patch-box{display:grid;position:relative;grid-template-columns:var(--size) minmax(0,1fr);grid-template-rows:100%;gap:clamp(36px,7vw,95px);align-items:center;padding-left:17%;width:100%;height:100%;text-align:left;color:#e7f4ff;perspective:1200px;perspective-origin:30% center;touch-action:pan-x pinch-zoom}
+.case-slot .patch-box-sleeve{pointer-events:none;width:100%;box-sizing:border-box;transform-origin:center;transform:translateX(calc(var(--bend)*28%)) rotateX(-48deg) rotateY(-33deg);transition:transform .48s cubic-bezier(.23,.77,.2,1);box-shadow:4px 12px 18px #020912ad}
+.case-slot .picked .patch-box-sleeve{transform:translateX(-13%) rotateX(-42deg) rotateY(-30deg)}
+.case-slot .patch-box:is(:hover,:focus-visible) .patch-box-sleeve{transform:translateX(-32%) translateZ(42px) rotateX(-30deg) rotateY(-20deg)}
+.case-caption{display:grid;gap:6px;line-height:1.4;overflow-wrap:anywhere;transform:translateX(calc(var(--bend)*6%));transition:transform .48s}
+.case-caption small{white-space:pre-wrap;color:#99ceff;font:600 12px/1.5 system-ui;letter-spacing:.06em}
+.case-caption strong{font:600 clamp(19px,2vw,26px)/1.3 var(--square-reading)}
+.case-caption span{font-size:14px;color:#bdcce0}
+.arc-controls{position:absolute;right:1%;top:50%;transform:translateY(-50%);display:grid;justify-items:center;align-items:center;gap:16px;color:#bcd9ff;font:13px system-ui}
+.arc-controls button{width:40px;height:40px;border-radius:50%;border:1px solid #a6d4ff66;background:#13294866;color:#edf7ff;font:19px Arial;cursor:pointer}
+.arc-controls button:hover{background:#699dda55}
+@media(max-width:700px){
+ .patch-library.patch-shelves{--size:clamp(80px,24vw,122px);--gap:calc(var(--size)*1.42);--thick:7px}
+ .case-slot{right:0}
+ .case-slot .patch-box{padding-left:9%;gap:9vw}
+ .case-slot .patch-box-sleeve{transform:translateX(calc(var(--bend)*21%)) rotateX(-48deg) rotateY(-33deg)}
+ .case-slot .patch-box:is(:hover,:focus-visible) .patch-box-sleeve{transform:translateX(-17%) rotateX(-32deg) rotateY(-20deg)}
+ .case-caption{gap:4px;transform:none}
+ .case-caption small,.case-caption span{font-size:11px}
+ .case-caption strong{font-size:16px}
+ .arc-controls{display:none}
 }
-.patch-box-title { display: block; margin-top: 9px; color: #edf5ff; font-size: .9rem; line-height: 1.4; }
-.patch-box[open] { grid-column: 1 / -1; }
-.patch-box[open] > summary { max-width: 155px; margin-bottom: 14px; }
-.patch-box[open] .patch-project { margin: 0; }
-@media (max-width: 520px) {
-  .patch-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .patch-box-sleeve { transition: none; }
+@media(prefers-reduced-motion:reduce){.case-slot,.case-slot .patch-box .patch-box-sleeve,.case-caption{transition:none}}
+@media(max-width:700px){.case-slot .patch-box{touch-action:auto}.case-slot .patch-box:before{content:"";position:absolute;inset:0 50% 0 0;touch-action:pan-x pinch-zoom}.case-slot .patch-box-sleeve{pointer-events:auto;touch-action:pan-x pinch-zoom}}
+@media(max-width:700px){.case-slot .patch-box-sleeve{pointer-events:none}.case-slot .patch-box:before{z-index:2}}
+/* Depth of the arc */
+.case-slot .patch-box-sleeve{transform:translateX(calc(var(--bend)*27%)) rotateZ(calc(var(--side)*-6deg)) rotateX(-48deg) rotateY(-33deg) scale(.94);box-shadow:5px 14px 15px -4px #020918b3,inset 2px 0 2px #ffffff55}
+.case-slot .picked .patch-box-sleeve{transform:translateX(-13%) translateZ(30px) rotateX(-40deg) rotateY(-29deg);box-shadow:7px 24px 22px -7px #010b20bb,inset 2px 0 2px #ffffff66}
+@media(max-width:700px){
+ .case-slot .patch-box-sleeve{transform:translateX(18%) rotateZ(calc(var(--side)*-5deg)) rotateX(-48deg) rotateY(-33deg) scale(.94)}
+ .case-slot .picked .patch-box-sleeve{transform:translateX(-8%) rotateX(-40deg) rotateY(-29deg)}
 }
