@@ -175,13 +175,11 @@ body:has(.patch-library) #main {max-width:100%;margin-inline:auto}
 .article-entry a.patch-download {display:inline-flex;flex:none;align-items:center;gap:12px;padding:10px 14px;border-radius:8px;background:#a2caff;color:#142b48;font-size:.85rem;font-weight:650;text-decoration:none;white-space:nowrap}
 .article-entry a.patch-download:hover {background:#c2e3ff;color:#10233b}
 .patch-gallery {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.patch-gallery:has(> img:only-child) {grid-template-columns:minmax(0,720px);justify-content:center}
 .article-entry .patch-gallery img.patch-screenshot {
   display:block;width:100%;height:auto;aspect-ratio:30/17;object-fit:contain;
   margin:0;border-radius:8px;opacity:1!important;filter:none!important;animation:none!important;
   background:#0e2036;border:1px solid #d5e5ff24;box-sizing:border-box;
 }
-.article-entry .patch-gallery img.patch-screenshot:only-child {aspect-ratio:auto;background:transparent}
 @media(max-width:640px){
   .patch-project-header {align-items:flex-start;flex-wrap:wrap;gap:11px}
   .patch-gallery {grid-template-columns:1fr}
@@ -244,6 +242,7 @@ body:has(.patch-library) #main {max-width:100%;margin-inline:auto}
 .article-entry .patch-platform-nav span {opacity:.75;font-size:.82em}
 .article-entry .patch-section-title {margin:0;scroll-margin-top:85px}
 .patch-actions {justify-content:flex-end}
+.article-entry #kamiyon .patch-actions a::after {content:none}
 @media(max-width:600px) {.patch-actions {justify-content:flex-start}}
 
 .patch-platform {flex-wrap:wrap}
