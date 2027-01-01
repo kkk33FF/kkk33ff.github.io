@@ -6,7 +6,23 @@ export async function onRequest({ request }) {
   const fail = (status, message) => new Response(JSON.stringify({code:status, message}), {status, headers});
   if (request.method !== 'POST') return fail(405, 'POST required');
   const origin = request.headers.get('Origin');
-  if (!allowed.has(origin) || origin !== new URL(request.url).origin) return fail(403, 'Invalid origin');
+  const target = new URL(request.url).origin;
+  const site = request.headers.get('Sec-Fetch-Site');
+  const referer = request.headers.get('Referer');
+  let sameSite = origin === target;
+  if (origin === null) {
+    sameSite = site === 'same-origin';
+    if (referer) {
+      try {
+        sameSite = new URL(referer).origin === target;
+      } catch {
+        sameSite = false;
+      }
+    }
+  }
+  if (!allowed.has(target) || !sameSite || (site && site !== 'same-origin')) {
+    return fail(403, 'Invalid origin');
+  }
   if (!/^application\/json(?:;|$)/i.test(request.headers.get('Content-Type') || '')) return fail(415, 'JSON required');
   if (Number(request.headers.get('Content-Length')) > 65536) return fail(413, 'Request too large');
   const body = await request.arrayBuffer();
