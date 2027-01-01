@@ -17,7 +17,7 @@
         script.src = '/custom/comments/twikoo.min.js';
         document.head.append(script);
       });
-      await window.twikoo.init({el:'#tcomment',envId:panel.dataset.api,lang:'zh-CN',
+      await window.twikoo.init({el:'#tcomment',envId:['square33.top','test.square33.top','www.square33.top'].includes(location.hostname) ? location.origin + '/api/comments' : panel.dataset.api,lang:'zh-CN',
         path:location.pathname.replace(/index\.html$/, '')});
       trigger.hidden = true;
     } catch {
