@@ -66,7 +66,10 @@
   }
 
   function shortReviewFor(work) {
-    return work.shortReview || work.aliases?.find(entry => entry.shortReview)?.shortReview;
+    const notes = (work.aliases || []).filter(e=>e.shortReview);
+    return work.shortReview || (notes.length > 1
+      ? notes.map(e=>e.title + " · " + e.shortReview).join("\n")
+      : notes[0]?.shortReview);
   }
 
   function experienced(work) {
@@ -81,7 +84,36 @@
       (entry.tags || []).some(tag => /^(bl|gal|galgame|otome|乙女|乙女向|视觉小说|視覺小說)$/i.test(String(tag).normalize("NFKC").trim()));
   }
 
+  // Reviewed editions and volumes, independent of generated matches.
+  const editions = {
+    "bangumi:22685": "v8203",
+    "bangumi:47444": "v11483",
+    "bangumi:4874": "v1465",
+    "bangumi:211139": "v1715",
+    "bangumi:55774": "v11637",
+    "bangumi:233324": "v22311",
+    "bangumi:232267": "v22311",
+    "bangumi:75523": "v12714",
+    "bangumi:144085": "v1874",
+    "bangumi:4189": "v3556",
+    "bangumi:231943": "v21788",
+    "bangumi:92838": "v12852",
+    "bangumi:92839": "v12852",
+    "bangumi:65590": "v7557",
+    "bangumi:28757": "v7557",
+    "bangumi:100150": "v13100",
+    "bangumi:163337": "v16032",
+    "bangumi:139536": "v16032",
+    "bangumi:125180": "v16032",
+    "bangumi:117949": "v16032",
+    "bangumi:3894": "v2021",
+    "bangumi:348560": "v29251",
+    "bangumi:939": "v711",
+    "steam:733340": "v1715",
+    "steam:698780": "v21905"
+  };
   function connectDuplicateNovels() {
+    const byId = new Map(entries.filter(e=>e.source==="vndb").map(e=>[e.id,e]));
     const names = entry => [...new Set([entry.title, entry.originalTitle, ...(entry.alternativeTitles || [])]
       .map(text => text?.normalize("NFKC").trim().toLocaleLowerCase().replace(/[\p{P}\p{Z}]/gu, "")).filter(Boolean))];
     const byName = new Map();
@@ -99,8 +131,8 @@
       if (entry.source === "vndb" || entry.kind !== "游戏") continue;
       const matches = new Set(names(entry).filter(name => secondary.get(entry.source + ":" + name)?.length === 1)
         .flatMap(name => byName.get(name) || []));
-      if (matches.size !== 1) continue;
-      const novel = [...matches][0];
+      const novel = byId.get(externalNovelMatches[entry.key]) || (matches.size === 1 ? [...matches][0] : null);
+      if (!novel) continue;
       entry.duplicateNovel = true;
       entry.kind = "视觉小说";
       entry.subgenres = novel.subgenres;
@@ -199,6 +231,7 @@
     }
     if (review?.summary || shortReviewFor(work)) {
       const impression = node("blockquote", "vn-impression", review?.summary || shortReviewFor(work));
+      impression.style.whiteSpace = "pre-line";
       info.append(impression);
 
     }
@@ -272,7 +305,7 @@
     readData("nintendo-cover-matches").catch(() => null),
     readData("visual-novel-matches").catch(() => null)
   ]).then(([groups, reviews, articleMap, coverMatches, nintendoMatches, novelMatches]) => {
-    externalNovelMatches = novelMatches || {};
+    externalNovelMatches = {...novelMatches, ...editions};
     steamCoverMatches = coverMatches || {};
     nintendoCoverMatches = nintendoMatches || {};
     workArticles = articleMap || {};
