@@ -2,6 +2,7 @@
   const library = document.querySelector('.patch-library');
   if (!library || library.classList.contains('patch-shelves')) return;
   const jackets = {
+    pcsg00919:['pcsg00919-box.jpg','100% 100%','center','640 / 809'],
     pcsg00653:['pcsg00653-hd.jpeg','100% 100%','center','0.78'],
     'hakuoki-3d':['hakuoki-3d-hd.jpeg','100% 100%','center','500 / 410'],
     'mashou-megane':['mashou-megane-box.jpeg','auto 100%','center','355 / 500'],
