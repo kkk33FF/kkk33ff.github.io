@@ -1,0 +1,9 @@
+#square-comments{box-sizing:border-box;clear:both;min-width:0;margin:24px 0;padding:clamp(16px,3vw,32px);border-radius:16px;color:var(--color-default);background:var(--color-header-background);border:1px solid #97bfea55;overflow-wrap:anywhere}
+#square-comments h2{margin:0;font-size:1.3rem}
+#square-comments>p{margin:6px 0 22px;font-size:.9rem;opacity:.82}
+#square-comments>button{background:#9bc9ff;color:#112747;border:none;border-radius:9px;padding:9px 16px;cursor:pointer}
+[data-theme=light] #square-comments{background:#f8fbffed;color:#173451;color-scheme:light}
+[data-theme=dark] #square-comments{background:#142743ef;color:#e6efff;color-scheme:dark}
+#square-comments .tk-content img{max-width:100%}
+#square-comments :is(input,textarea){font:inherit;color:inherit}
+@media(max-width:600px){#square-comments .tk-meta-input{flex-direction:column;gap:8px}#square-comments .tk-meta-input>*{margin:0;min-width:0;width:100%}#square-comments .tk-replies{margin-left:0;padding-left:6px}#square-comments :is(input,textarea){font-size:16px}}
