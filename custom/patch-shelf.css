@@ -80,3 +80,19 @@ dialog.patch-drawer::before,dialog.patch-drawer::after{display:none!important;co
  .case-slot .patch-box-sleeve{transform:translateX(18%) rotateZ(calc(var(--side)*-5deg)) rotateX(-48deg) rotateY(-33deg) scale(.94)}
  .case-slot .picked .patch-box-sleeve{transform:translateX(-8%) rotateX(-40deg) rotateY(-29deg)}
 }
+
+@media(max-width:700px){
+ .patch-library.patch-orbit{--size:clamp(78px,23vw,118px);--gap:clamp(126px,37vw,178px);height:calc(var(--gap)*3.22);touch-action:auto;mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+ .patch-orbit .case-slot,.patch-orbit .case-caption,.patch-orbit .case-slot .patch-box .patch-box-sleeve{transition:none}
+ .patch-orbit .case-slot .patch-box{padding:0 2% 0 6%;gap:6vw;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+ .patch-orbit .case-slot .patch-box:before{right:58%}
+ .patch-orbit .case-slot .patch-box .patch-box-sleeve{transform:translateX(calc(14% - 18% * var(--focus))) rotateZ(calc(-4deg * var(--side))) rotateX(calc(-48deg + 26deg * var(--focus))) rotateY(calc(-31deg + 14deg * var(--focus))) scale(calc(.83 + .17 * var(--focus)));box-shadow:4px 12px 14px -6px #010918aa}
+ .patch-orbit .case-caption{gap:5px;min-width:0;touch-action:pan-y pinch-zoom}
+ .patch-orbit .case-caption strong{font-size:clamp(14px,4vw,18px);text-wrap:balance;line-height:1.35}
+ .patch-orbit .case-caption small{letter-spacing:.02em;color:#a7d7ff}
+ .patch-orbit .case-caption span{line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .patch-orbit .arc-controls{display:flex;top:auto;bottom:0;right:0;left:0;justify-content:center;transform:none;font-variant-numeric:tabular-nums;z-index:120}
+ .patch-library.patch-orbit{overflow:clip;mask-image:none;padding-bottom:46px;box-sizing:content-box}
+ .patch-orbit .case-slot{top:calc(50% - 23px)}
+ .patch-orbit .arc-controls button{width:42px;height:42px;touch-action:manipulation}
+}

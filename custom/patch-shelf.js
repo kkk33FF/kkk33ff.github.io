@@ -120,7 +120,42 @@
   library.append(controls);
   const wrap = n => (n % count + count) % count;
   let step = 0;
+  const phone = matchMedia('(max-width:700px)');
+  const reduced = matchMedia('(prefers-reduced-motion:reduce)');
+  let finger=null, raf=0, position=0;
+  library.classList.add('patch-orbit');
+  function paint(value){
+    position=value;
+    const nearest=Math.round(value);
+    boxes.forEach((box,i)=>{
+      const d=wrap(i-nearest+Math.floor(count/2))-Math.floor(count/2)+nearest-value;
+      const a=Math.abs(d),row=box.parentElement;
+      if(a>2.25){row.style.opacity=0;return}
+      const face=box.firstElementChild;
+      if(face.dataset.jacket){
+        face.style.backgroundImage='url("'+face.dataset.jacket+'")';
+        delete face.dataset.jacket;
+      }
+      const focus=Math.max(0,1-a);
+      row.style.setProperty('--offset',d);
+      row.style.setProperty('--focus',focus);
+      row.style.setProperty('--side',Math.max(-1,Math.min(1,d)));
+      row.style.opacity=Math.min(1,Math.max(0,1.8-a),.69+.31*focus);
+      row.style.zIndex=Math.round(100-30*a);
+    });
+  }
+  function settle(to,speed){
+    const from=position, start=performance.now();
+    const tick=now=>{
+      const t=Math.min(.5,(now-start)/1000), delta=from-to;
+      paint(to+(delta+(speed+18*delta)*t)*Math.exp(-18*t));
+      if(t<.5&&!reduced.matches)raf=requestAnimationFrame(tick);
+      else {raf=0;turn(to)}
+    };
+    raf=requestAnimationFrame(tick);
+  }
   function turn(n) {
+    cancelAnimationFrame(raf);raf=0;
     step = wrap(n);
     boxes.forEach((box,i)=>{
       const d = wrap(i-step+Math.floor(count/2))-Math.floor(count/2);
@@ -140,7 +175,9 @@
       box.classList.toggle('picked',!d);
     });
     controls.querySelector('span').textContent = String(step+1).padStart(2,'0')+' / '+count;
+    if(phone.matches)paint(step);
   }
+  phone.addEventListener('change',()=>{finger=null;turn(step)});
   const select = turn;
   controls.firstElementChild.onclick = () => turn(step-1);
   controls.lastElementChild.onclick = () => turn(step+1);
@@ -163,13 +200,26 @@
   },{passive:false});
   let y, dragged=false;
   library.addEventListener('pointerdown',e=>{
-    if(e.button!==0 || e.target.closest('.arc-controls')) return;
+    if(e.button!==0 || !e.isPrimary || e.target.closest('.arc-controls')) return;
     dragged=false;
-    const rect=library.getBoundingClientRect();
-    if(e.pointerType==='touch' && e.clientX>rect.left+rect.width*.5) return;
-    y=e.clientY;
+    if(phone.matches){
+      if(e.target.closest('.case-caption'))return;
+      cancelAnimationFrame(raf);raf=0;
+      finger={id:e.pointerId,start:e.clientY,last:e.clientY,time:e.timeStamp,
+        from:position,speed:0,gap:boxes[step].parentElement.offsetHeight};
+    }else y=e.clientY;
   });
   library.addEventListener('pointermove',e=>{
+    if(finger?.id===e.pointerId){
+      const f=finger,dy=f.start-e.clientY;
+      if(!dragged&&Math.abs(dy)<6)return;
+      if(!dragged){library.setPointerCapture(e.pointerId);dragged=true}
+      const dt=Math.max(8,e.timeStamp-f.time);
+      f.speed=.55*f.speed+.45*(f.last-e.clientY)*1000/(dt*f.gap);
+      f.last=e.clientY;f.time=e.timeStamp;
+      paint(f.from+dy/f.gap);
+      return;
+    }
     if(y==null || !e.buttons) return;
     if(Math.abs(e.clientY-y)>40){
       library.setPointerCapture(e.pointerId);
@@ -178,7 +228,13 @@
       dragged=true;
     }
   });
-  for(const type of ['pointerup','pointercancel','lostpointercapture']) library.addEventListener(type,()=>{y=null});
+  for(const type of ['pointerup','pointercancel','lostpointercapture']) library.addEventListener(type,e=>{
+    y=null;
+    if(finger?.id!==e.pointerId || (type==='lostpointercapture' && e.target!==library))return;
+    const f=finger;finger=null;
+    const v=type==='pointerup'&&e.timeStamp-f.time<85?Math.max(-6,Math.min(6,f.speed)):0;
+    if(dragged||position!==step)settle(Math.round(position+v*.14),v);
+  });
   library.addEventListener('click',e=>{
     if(dragged && e.detail && !e.target.closest('.arc-controls')){e.stopPropagation();dragged=false}
   },true);
