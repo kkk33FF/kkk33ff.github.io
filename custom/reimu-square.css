@@ -190,6 +190,7 @@ body:has(.patch-library) #main {max-width:100%;margin-inline:auto}
 .square-article-timeline time {font-size:.78rem;color:#adcbea;white-space:nowrap}
 .square-article-timeline a {overflow-wrap:anywhere}
 .square-timeline-empty {color:#b9cce5}
+#promotion {scroll-margin-top:80px}
 .sidebar-author img.lazyloaded {filter:none!important}
 .sidebar-author img {border-radius:50%;aspect-ratio:1;object-fit:cover}
 .square-profile-contacts {display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:13px 8px 9px}

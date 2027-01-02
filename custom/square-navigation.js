@@ -31,7 +31,7 @@
     group("清单", [["一般向", "/games/general/"], ["视觉小说", "/games/visual-novels/"], ["影视", "/games/films/"], ["书籍", "/games/books/"]]),
     group("列表", [["汉化列表", "/translations/"]]),
     link("杂谈", "/archives/"),
-    group("关于", [["关于", "/about/"], ["文章时间线", "/timeline/"]])
+    group("关于", [["关于", "/about/"], ["文章时间线", "/timeline/"], ["宣传时间线", "/timeline/#promotion"]])
   );
   document.addEventListener("click", event => {
     if (!nav.contains(event.target)) for (const item of nav.querySelectorAll("details[open]")) item.open = false;

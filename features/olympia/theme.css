@@ -1,0 +1,18 @@
+:root{
+ --art-desktop:url("https://www.otomate.jp/olympia/catharsis/img/pc/bottom_bg.jpg");
+ --art-mobile:url("https://www.otomate.jp/olympia/catharsis/img/smp/bottom_bg.jpg");
+ --art-story:url("https://www.otomate.jp/olympia/catharsis/story/img/story_bg.jpg");
+ --art-fallback:url("/features/olympia/art/world_bg.jpg");
+}
+
+@supports (object-view-box: inset(0)) {
+ img[src$="art/gse-limited-edition.jpg"]{
+  /* Frame the seven badges in the GSE limited-edition poster. */
+  object-view-box:inset(5% 42.2% 65.6% 32.4%);
+ }
+ .art-frame img[src$="art/gse-limited-edition.jpg"]{
+  width:min(82vw,640px);
+  aspect-ratio:488 / 317;
+  object-fit:contain;
+ }
+}

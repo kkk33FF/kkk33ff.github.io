@@ -76,7 +76,18 @@ dialog.patch-drawer::before,dialog.patch-drawer::after{display:none!important;co
 /* Depth of the arc */
 .case-slot .patch-box-sleeve{transform:translateX(calc(var(--bend)*27%)) rotateZ(calc(var(--side)*-6deg)) rotateX(-48deg) rotateY(-33deg) scale(.94);box-shadow:5px 14px 15px -4px #020918b3,inset 2px 0 2px #ffffff55}
 .case-slot .picked .patch-box-sleeve{transform:translateX(-13%) translateZ(30px) rotateX(-40deg) rotateY(-29deg);box-shadow:7px 24px 22px -7px #010b20bb,inset 2px 0 2px #ffffff66}
+.ns-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#b5d1ed;font-size:14px}
+.ns-library{--edge:#484853!important}
+.patch-box-sleeve.ns-case{aspect-ratio: .62;background-size:100% 100%;background-repeat:no-repeat;border:2px solid #798498;background-color:#152b47;box-sizing:border-box}
+.ns-case:not(.ns-plain):before,.ns-case:not(.ns-plain) span{display:none}
+.ns-case.ns-plain:before{background:#c42836}
+.ns-case.ns-plain span{display:block;font-size:clamp(10px,1.2vw,15px);padding:8px}
+.ns-library.patch-shelves{--size:clamp(104px,13vw,142px);--gap:calc(var(--size)*1.32)}
+.ns-detail .patch-kind{color:#add4ff;font-size:14px}
+.ns-detail .ns-notes{white-space:pre-wrap;margin:20px 0!important}
+.ns-detail a{margin-right:12px}
 @media(max-width:700px){
+ .ns-library.patch-shelves{--size:clamp(76px,22vw,110px);--gap:calc(var(--size)*1.58)}
  .case-slot .patch-box-sleeve{transform:translateX(18%) rotateZ(calc(var(--side)*-5deg)) rotateX(-48deg) rotateY(-33deg) scale(.94)}
  .case-slot .picked .patch-box-sleeve{transform:translateX(-8%) rotateX(-40deg) rotateY(-29deg)}
 }
