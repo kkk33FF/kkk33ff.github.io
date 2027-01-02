@@ -1,0 +1,728 @@
+/* ==========================================================================
+   源狼 GENROH for Nintendo Switch · Authentic Open-Washi Theme
+   ========================================================================== */
+:root{
+ --ink:#1d1520;
+ --ink-soft:#4a3a50;
+ --ink-muted:#725f77;
+ --violet:#765090;
+ --crimson:#9e284b;
+ --gold:#c49a45;
+ --serif:"Noto Serif CJK TC","Noto Serif TC","Songti TC","Yu Mincho","Hiragino Mincho ProN","Songti SC",SimSun,serif;
+}
+
+/* Official Washi Background (art/bg.jpg + art/bg-mobile.jpg) */
+html{
+ background:#ead8de;
+ overflow-x:clip;
+}
+body{
+ position:relative;
+ min-height:100vh;
+ overflow-x:clip;
+ color:var(--ink);
+ background-color:#efe4e7;
+ background-image:url('art/bg.jpg');
+ background-position:center center;
+ background-size:cover;
+ background-repeat:no-repeat;
+ background-attachment:fixed;
+}
+
+/* Official Corner Ink-Gold Lacquer Accents */
+body::before,
+body::after{
+ content:"";
+ position:fixed;
+ pointer-events:none;
+ z-index:0;
+ inset:auto;
+ width:min(32vw,420px);
+ height:min(16.5vw,215px);
+ background-size:contain;
+ background-repeat:no-repeat;
+ opacity:.78;
+ border:0;
+}
+body::before{left:0;bottom:0;background-image:url('art/bg_left.png');background-position:left bottom}
+body::after{right:0;top:0;background-image:url('art/bg_right.png');background-position:right top}
+
+.feature-header,#showcase,footer{position:relative;z-index:1}
+
+.sr-only{
+ position:absolute;
+ width:1px;
+ height:1px;
+ padding:0;
+ margin:-1px;
+ overflow:hidden;
+ clip:rect(0,0,0,0);
+ white-space:nowrap;
+ border:0;
+}
+
+/* Open Layout & Transparent Header */
+#showcase,.feature-header{width:min(1260px,93%)}
+.feature-header{
+ background:none;
+ border-bottom:1px solid rgba(29,21,32,.14);
+}
+.feature-header .site-brand{
+ color:var(--ink);
+ font-family:var(--serif);
+ letter-spacing:.08em;
+}
+.feature-header a{color:var(--ink-soft)}
+.feature-header a:hover{color:var(--crimson)}
+
+/* ==========================================================================
+   Hero Key Visual & Floating Meta Strip
+   ========================================================================== */
+#showcase .hero{
+ display:block;
+ position:relative;
+ border:0;
+ border-radius:0;
+ padding:0;
+ margin:12px 0 0;
+ background:none;
+ box-shadow:none;
+ overflow:visible;
+}
+.hero > a[data-art-preview]{
+ display:block;
+ position:relative;
+ overflow:hidden;
+ border-radius:0;
+ border:0;
+ box-shadow:0 22px 52px rgba(32,16,38,.24);
+}
+.hero picture{display:block;position:relative}
+#showcase .hero picture img{
+ width:100%;
+ height:auto;
+ aspect-ratio:16/9;
+ object-fit:contain;
+ display:block;
+ border:0;
+ border-radius:0;
+}
+
+#showcase .hero .title{
+ display:grid;
+ grid-template-columns:auto minmax(0,1fr) auto;
+ align-items:center;
+ gap:14px 28px;
+ position:relative;
+ padding:22px 6px 20px;
+ margin:6px 0 0;
+ color:var(--ink);
+ text-align:left;
+ inset:auto;
+ background:none;
+ border:0;
+ box-shadow:none;
+ text-shadow:none;
+}
+.hero .title h1{margin:0;padding:0;font-size:0}
+.hero .game-logo{
+ display:block;
+ width:clamp(108px,14vw,170px);
+ margin:0;
+ aspect-ratio:800/777;
+ filter:drop-shadow(0 3px 8px rgba(40,22,46,.14));
+}
+#showcase .hero .game-logo img{
+ position:static;
+ inset:auto;
+ height:100%;
+ max-height:150px;
+ max-width:100%;
+ object-fit:contain;
+ width:100%;
+ aspect-ratio:auto;
+ filter:none;
+}
+
+.genroh-meta{
+ display:grid;
+ gap:6px;
+ justify-items:center;
+ text-align:center;
+}
+.hero .title small{
+ font-size:11px;
+ color:var(--ink-muted);
+ letter-spacing:.16em;
+}
+.hero .title .date{
+ margin:0;
+ font:600 clamp(26px,4vw,46px)/1.08 Georgia,"Times New Roman",serif;
+ letter-spacing:.04em;
+ color:var(--ink);
+}
+.hero .title .date small{
+ display:block;
+ margin-top:5px;
+ letter-spacing:.14em;
+ font:500 12px/1.5 var(--serif);
+ color:var(--crimson);
+}
+.genroh-official-links{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:6px 20px;
+ margin-top:4px;
+}
+.hero .title .official{
+ grid-row:auto;
+ font:500 12px/1.3 var(--serif);
+ color:var(--ink);
+ background:none;
+ border:0;
+ border-bottom:1px solid rgba(118,80,144,.38);
+ padding:2px 0;
+ margin:0;
+ white-space:nowrap;
+ transition:color .18s,border-color .18s;
+}
+.hero .title .official:hover{
+ color:var(--crimson);
+ border-bottom-color:var(--crimson);
+}
+
+.genroh-news{
+ align-self:center;
+ display:inline-flex;
+ align-items:center;
+ gap:8px;
+ color:var(--ink);
+ background:none;
+ border:0;
+ border-block:1px solid rgba(196,154,69,.65);
+ padding:12px 4px;
+ font:600 15px/1 var(--serif);
+ letter-spacing:.14em;
+ white-space:nowrap;
+ text-decoration:none;
+ transition:color .18s,border-color .18s;
+}
+.genroh-news span{color:var(--crimson)}
+.genroh-news:hover{color:var(--crimson);border-color:var(--crimson)}
+
+#latest,#latest:hover{
+ background:none;
+ border:0;
+ border-block:1px solid rgba(29,21,32,.16);
+ border-radius:0;
+ box-shadow:none;
+ color:var(--ink);
+ margin:4px 0 18px;
+ padding:14px 6px;
+ min-height:48px;
+}
+#latest[hidden]{display:none}
+#latest b,#latest .latest-action{color:var(--crimson);font-family:var(--serif)}
+
+/* ==========================================================================
+   Section Headings
+   ========================================================================== */
+.genroh-story-copy h2,
+.genroh-cast h2,
+.cg-gallery h2,
+.releases h2{
+ display:flex;
+ align-items:baseline;
+ gap:14px;
+ font:500 clamp(26px,3.2vw,38px)/1.3 var(--serif);
+ letter-spacing:.14em;
+ color:var(--ink);
+ padding:0 0 14px;
+ margin:0 0 28px;
+ border:0;
+ position:relative;
+ text-shadow:none;
+}
+.genroh-story-copy h2::before,
+.genroh-cast h2::before,
+.cg-gallery h2::before,
+.releases h2::before{content:none}
+.genroh-story-copy h2::after,
+.genroh-cast h2::after,
+.cg-gallery h2::after,
+.releases h2::after{
+ content:"";
+ position:absolute;
+ left:0;
+ right:0;
+ bottom:0;
+ height:1px;
+ background:linear-gradient(90deg,rgba(29,21,32,.42) 0%,rgba(196,154,69,.55) 45%,transparent 100%);
+}
+.genroh-story-copy h2 small,
+.genroh-cast h2 small{
+ font:400 13px/1 Georgia,serif;
+ letter-spacing:.22em;
+ color:var(--violet);
+ opacity:.72;
+}
+.genroh-cast h2,
+.cg-gallery h2,
+.releases h2{
+ justify-content:center;
+}
+.genroh-cast h2::after,
+.cg-gallery h2::after,
+.releases h2::after{
+ background:linear-gradient(90deg,transparent 0%,rgba(196,154,69,.45) 25%,rgba(29,21,32,.45) 50%,rgba(196,154,69,.45) 75%,transparent 100%);
+}
+
+/* ==========================================================================
+   Story Section
+   ========================================================================== */
+.genroh-story{
+ position:relative;
+ margin:0;
+ padding:clamp(44px,7vw,92px) clamp(16px,5vw,68px);
+ background:none;
+ border:0;
+ box-shadow:none;
+}
+.genroh-story::before,
+.genroh-story::after{
+ content:"";
+ position:absolute;
+ top:12%;
+ bottom:12%;
+ width:26px;
+ pointer-events:none;
+ opacity:.14;
+ background-size:26px auto;
+ background-repeat:repeat-y;
+ -webkit-mask-image:linear-gradient(180deg,transparent,black 18%,black 82%,transparent);
+ mask-image:linear-gradient(180deg,transparent,black 18%,black 82%,transparent);
+}
+.genroh-story::before{left:0;background-image:url('art/story-left.png')}
+.genroh-story::after{right:0;background-image:url('art/story-right.png')}
+
+.genroh-story-frame{
+ display:grid;
+ grid-template-columns:minmax(180px,.65fr) minmax(0,1.35fr);
+ gap:clamp(26px,6.5vw,84px);
+ align-items:center;
+ position:relative;
+ z-index:1;
+}
+.genroh-era{
+ position:relative;
+ min-height:240px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ color:var(--ink);
+ gap:10px;
+}
+.genroh-era-sub{
+ font:500 15px/1 var(--serif);
+ letter-spacing:.32em;
+ color:var(--crimson);
+}
+.genroh-era strong{
+ font:400 clamp(64px,7.8vw,104px)/1 Georgia,serif;
+ letter-spacing:-.03em;
+ color:var(--ink);
+}
+.genroh-era-loc{
+ font:500 14px/1 var(--serif);
+ letter-spacing:.26em;
+ color:var(--ink-soft);
+ padding-top:8px;
+ border-top:1px solid rgba(196,154,69,.5);
+}
+
+.genroh-story-copy p{
+ font:400 clamp(15px,1.45vw,17.5px)/2.15 var(--serif);
+ color:var(--ink);
+ margin:0 0 18px;
+}
+.genroh-story-copy blockquote{
+ margin:28px 0;
+ border-left:2px solid var(--crimson);
+ background:none;
+ padding:4px 0 4px 20px;
+ color:var(--crimson);
+ font:600 clamp(19px,2.2vw,26px)/1.65 var(--serif);
+ letter-spacing:.08em;
+}
+.genroh-link-seal,
+.genroh-profile{
+ display:inline-flex;
+ align-items:center;
+ gap:6px;
+ padding:6px 2px;
+ font:500 13px/1.2 var(--serif);
+ letter-spacing:.12em;
+ color:var(--ink);
+ background:none;
+ border:0;
+ border-bottom:1px solid rgba(196,154,69,.75);
+ text-decoration:none;
+ transition:color .18s,border-color .18s;
+}
+.genroh-link-seal:hover,
+.genroh-profile:hover{
+ color:var(--crimson);
+ border-bottom-color:var(--crimson);
+}
+
+/* ==========================================================================
+   Character Showcase — Compact Official Selector + HUGE Hero-Scale Standing Art
+   ========================================================================== */
+.genroh-cast{
+ position:relative;
+ margin:0;
+ padding:clamp(36px,6vw,78px) 0;
+ background:none;
+ border:0;
+ box-shadow:none;
+}
+
+/* Compact, tasteful 7-card portrait selector bar */
+.genroh-cast-nav{
+ display:grid;
+ grid-template-columns:repeat(7,minmax(0,1fr));
+ gap:clamp(8px,1.1vw,14px);
+ max-width:740px;
+ margin:0 auto clamp(20px,3vw,34px);
+ align-items:end;
+}
+.genroh-nav-card{
+ display:block;
+ padding:0;
+ margin:0;
+ border:0;
+ background:none;
+ cursor:pointer;
+ opacity:.62;
+ filter:saturate(.78) brightness(.95);
+ transition:opacity .18s ease,filter .18s ease,transform .18s ease;
+}
+.genroh-nav-card img{
+ display:block;
+ width:100%;
+ height:auto;
+ aspect-ratio:600/1308;
+ object-fit:contain;
+ filter:drop-shadow(0 6px 12px rgba(26,16,30,.18));
+}
+.genroh-nav-card:hover{
+ opacity:.92;
+ filter:saturate(1) brightness(1);
+}
+.genroh-nav-card[aria-selected="true"]{
+ opacity:1;
+ filter:saturate(1.06) brightness(1.02) drop-shadow(0 10px 18px color-mix(in srgb,var(--tab-tint,#9d73ad) 52%,rgba(22,12,26,.3)));
+ transform:translateY(-6px);
+}
+.genroh-nav-card:focus-visible{
+ outline:2px solid var(--crimson);
+ outline-offset:4px;
+}
+
+/* Full-width, unconstrained stage putting the standing art front and center! */
+.genroh-cast-stage{
+ position:relative;
+ isolation:isolate;
+ display:grid;
+ grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);
+ gap:clamp(12px,3.2vw,44px);
+ align-items:center;
+ min-height:clamp(560px,66vh,760px);
+ padding:0;
+ background:none;
+ border:0;
+}
+.genroh-cast-stage::before{
+ content:"";
+ pointer-events:none;
+ position:absolute;
+ inset:-4% 0;
+ z-index:-1;
+ background:radial-gradient(ellipse 46% 64% at 32% 52%,color-mix(in srgb,var(--person-tint,#9d73ad) 26%,transparent),transparent 72%);
+}
+
+.genroh-standing{
+ display:block;
+ width:100%;
+ padding:0;
+ border:0;
+ background:none;
+ cursor:zoom-in;
+ text-align:center;
+}
+.genroh-standing img{
+ height:clamp(560px,70vh,800px);
+ width:100%;
+ object-fit:contain;
+ filter:drop-shadow(0 18px 24px rgba(28,16,34,.22));
+}
+
+.genroh-bio{
+ min-width:0;
+ padding:0 8px 0 0;
+}
+.genroh-nameplate{
+ margin:0 0 24px;
+}
+.genroh-nameplate-img{
+ display:block;
+ width:min(100%,480px);
+ height:auto;
+ aspect-ratio:800/275;
+ object-fit:contain;
+ object-position:left center;
+ filter:drop-shadow(0 4px 10px rgba(29,21,32,.14));
+}
+
+.genroh-description{
+ font:400 clamp(15.5px,1.45vw,18px)/2.12 var(--serif);
+ color:var(--ink);
+ margin:0 0 26px;
+ padding:0;
+ background:none;
+ border:0;
+}
+.genroh-profile{
+ border-bottom-color:color-mix(in srgb,var(--person-tint,#9d73ad) 70%,var(--gold));
+}
+.genroh-profile:hover{
+ color:var(--person-tint,var(--crimson));
+ border-bottom-color:var(--person-tint,var(--crimson));
+}
+
+/* ==========================================================================
+   Gallery, Releases, Shop Benefits & Reading View
+   ========================================================================== */
+#showcase > .cg-gallery:not(.hero),
+#showcase > .releases:not(.hero){
+ padding:clamp(40px,7vw,82px) clamp(8px,3vw,36px);
+ border:0;
+ border-radius:0;
+ box-shadow:none;
+ background:none;
+ backdrop-filter:none;
+ margin:0;
+ text-shadow:none;
+}
+.cg-strip a,
+.cg-strip img,
+.cg-archive,
+.benefit-image,
+.edition-overview{border-radius:2px}
+.cg-strip a{
+ border:1px solid rgba(196,154,69,.35);
+ box-shadow:0 10px 24px rgba(28,16,34,.15);
+}
+
+#release-overview .edition-cover{
+ display:flex;
+ gap:18px;
+ align-items:center;
+ justify-content:center;
+ padding:10px 0;
+ background:none;
+}
+#release-overview .edition-cover .benefit-image{flex:1;min-width:0}
+#release-overview .edition-cover img{
+ width:100%;
+ object-fit:contain;
+ filter:drop-shadow(0 14px 18px rgba(34,20,40,.22));
+ height:clamp(190px,27vw,330px);
+}
+.edition-prices dd,
+.release-links a,
+.reading-view a{color:var(--crimson)}
+
+.reading-view,
+.reading-view::before,
+#reading-article{
+ background:rgba(253,249,249,.96);
+ color:var(--ink);
+ border-radius:3px;
+}
+.reading-view{
+ border:1px solid rgba(196,154,69,.46);
+ box-shadow:0 24px 68px rgba(28,14,34,.3);
+}
+.reading-nav h2{color:var(--ink);font-family:var(--serif)}
+.reading-nav button{
+ color:var(--ink);
+ background:rgba(236,222,230,.8);
+ border:0;
+}
+.reading-nav button:hover{
+ background:#1d1520;
+ color:#f7e9cc;
+}
+
+.shop-detail{
+ border-radius:0;
+ background:transparent;
+ border:0;
+ border-bottom:1px solid rgba(29,21,32,.16);
+ transition:background .18s;
+}
+.shop-detail[open]{background:rgba(255,252,253,.38)}
+.shop-detail summary{
+ color:var(--ink);
+ font-family:var(--serif);
+ font-weight:600;
+ padding-block:12px;
+}
+.shop-content,
+.benefit-grid article,
+.edition-overview{
+ background:transparent;
+ color:var(--ink);
+}
+.shop-benefit-item{margin:0;min-width:0}
+.shop-benefit-item figcaption{
+ font-size:12px;
+ line-height:1.55;
+ color:var(--ink-soft);
+ padding:7px 0;
+}
+.shop-content .benefit-grid:has(.shop-benefit-item){
+ grid-template-columns:repeat(auto-fill,minmax(155px,1fr));
+}
+.shop-content .benefit-grid:not(:has(.shop-benefit-item)){
+ max-width:560px;
+ grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+}
+.shop-content .benefit-grid:not(:has(.shop-benefit-item)) img{
+ aspect-ratio:1;
+ object-fit:contain;
+}
+
+.edition-note,
+.edition-prices small{color:var(--ink-muted)}
+footer{
+ color:var(--ink-soft);
+ padding-bottom:44px;
+}
+footer a{color:var(--crimson)}
+
+/* ==========================================================================
+   Mobile & Tablet Adaptation (<= 860px)
+   ========================================================================== */
+@media(max-width:860px){
+ .genroh-cast-nav{
+  display:flex;
+  max-width:none;
+  overflow-x:auto;
+  gap:10px;
+  padding:8px 4px 12px;
+  margin:0 0 12px;
+  scroll-snap-type:x proximity;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+ }
+ .genroh-cast-nav::-webkit-scrollbar{display:none}
+ .genroh-nav-card{
+  flex:0 0 clamp(68px,18vw,86px);
+  scroll-snap-align:center;
+ }
+ .genroh-cast-stage{
+  grid-template-columns:1fr;
+  gap:12px;
+  min-height:auto;
+ }
+ .genroh-cast-stage::before{
+  background:radial-gradient(ellipse 75% 44% at 50% 30%,color-mix(in srgb,var(--person-tint,#9d73ad) 24%,transparent),transparent 74%);
+ }
+ .genroh-standing img{
+  height:clamp(390px,96vw,560px);
+ }
+ .genroh-bio{padding:0 4px}
+ .genroh-nameplate{margin:0 0 14px}
+ .genroh-nameplate-img{width:min(100%,350px)}
+ .genroh-description{
+  font-size:14.5px;
+  line-height:1.95;
+  margin:0 0 18px;
+ }
+}
+
+@media(max-width:760px){
+ body{
+  background-image:url('art/bg-mobile.jpg');
+  background-position:center top;
+  background-size:100% auto;
+  background-repeat:repeat-y;
+  background-attachment:scroll;
+ }
+ body::before,body::after{
+  width:min(38vw,180px);
+  height:min(19vw,92px);
+  opacity:.55;
+ }
+ #showcase,.feature-header{width:94%}
+ #showcase .hero picture img{
+  aspect-ratio:auto;
+  object-fit:contain;
+ }
+ #showcase .hero .title{
+  grid-template-columns:86px 1fr;
+  gap:10px 14px;
+  padding:16px 2px 14px;
+  text-align:left;
+ }
+ .hero .title .game-logo{width:82px}
+ .hero .title h1{grid-row:auto}
+ .genroh-meta{justify-items:start;text-align:left;gap:4px}
+ .hero .title .date{font-size:26px}
+ .genroh-official-links{justify-content:flex-start;gap:6px 14px}
+ .hero .title .official{font-size:11.5px;padding:4px 0}
+ .genroh-news{
+  grid-column:1/-1;
+  grid-row:2;
+  justify-self:stretch;
+  justify-content:center;
+  padding:11px 10px;
+  font-size:14px;
+  margin-top:4px;
+ }
+ #latest,#latest:hover{
+  padding:12px 4px;
+  font-size:13.5px;
+ }
+ .genroh-story{padding:32px 8px}
+ .genroh-story::before,.genroh-story::after{width:12px;opacity:.1}
+ .genroh-story-frame{grid-template-columns:1fr;gap:14px}
+ .genroh-era{min-height:150px}
+ .genroh-era strong{font-size:58px}
+ .genroh-era-sub,.genroh-era-loc{font-size:13px}
+ .genroh-story-copy p{font-size:14.5px;line-height:1.95}
+ .genroh-story-copy blockquote{font-size:18px;padding:4px 0 4px 14px;margin:20px 0}
+ .genroh-cast{padding:28px 0}
+ #showcase > .cg-gallery:not(.hero),
+ #showcase > .releases:not(.hero){
+  padding:30px 4px;
+ }
+ #release-overview .edition-cover{gap:10px}
+ #release-overview .edition-cover img{height:clamp(150px,42vw,240px)}
+}
+
+@media(max-width:620px){
+ .shop-content .benefit-grid:has(.shop-benefit-item){grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .shop-content .benefit-grid:not(:has(.shop-benefit-item)){grid-template-columns:1fr}
+}
+
+@media(prefers-reduced-motion:reduce){
+ .genroh-nav-card,
+ .genroh-news,
+ .genroh-link-seal,
+ .genroh-profile{transition:none}
+}

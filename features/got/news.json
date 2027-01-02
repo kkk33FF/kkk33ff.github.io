@@ -1,0 +1,66 @@
+[
+  {
+    "id": "ver-1-2-update",
+    "date": "2026-12-31",
+    "source": "官网",
+    "title": "【版本更新】ver1.2 修正公告与全通存档公开（下载期限至 2027/01/14）",
+    "text": "官方发布 ver1.2 修正补丁与致歉说明，修复 ver1.1 中重启游戏后フラン结局记录异常等问题，并限时公开全通存档下载（期限至 2027 年 1 月 14 日）。",
+    "url": "https://mu-game.net/got/news/"
+  },
+  {
+    "id": "strategy-hint",
+    "date": "2026-12-29",
+    "source": "官网",
+    "title": "【攻略指南】官网公开各角色攻略要点与育成建议",
+    "text": "官网新增攻略提示页面，汇总各角色路线推进要点及平日育成与假日地图行动的安排建议。",
+    "url": "https://mu-game.net/got/hint/"
+  },
+  {
+    "id": "ver-1-1-update",
+    "date": "2026-12-29",
+    "source": "官网",
+    "title": "【版本更新】ver1.1 修正补丁发布",
+    "text": "官方发布 ver1.1 修正补丁及致歉公告。",
+    "url": "https://mu-game.net/got/news/"
+  },
+  {
+    "id": "release-day",
+    "date": "2026-12-25",
+    "source": "官网",
+    "title": "【正式发售】《The Goddess Of Tears～Restoration～》发售（同捆中/英翻译版）",
+    "text": "女神 22 周年完全重制版正式登陆 PC（Windows 10/11），实体通常版 11,000 日元（含税）、Animate Games DL 版 8,800 日元（含税），同捆中文翻译版与英文翻译版（仅文本翻译、日语语音）。",
+    "url": "https://mu-game.net/got/product/"
+  },
+  {
+    "id": "sub-characters",
+    "date": "2026-12-18",
+    "source": "官网",
+    "title": "【角色更新】官网追加 7 名配角（SUB CHARACTERS）资料",
+    "text": "角色页面新增ディーナ、ファン、レイ、ヴォルフ、ラディウス、ケイン、カーラ 7 位配角立绘与声优情报。",
+    "url": "https://mu-game.net/got/character/"
+  },
+  {
+    "id": "sien-dl-notice",
+    "date": "2026-12-15",
+    "source": "官网",
+    "title": "【支援版说明】支援项目附属作品下载时间公告（カタリナ編翻译版预定 2027 年 3 月末）",
+    "text": "官方发布支援项目限定版附属作品下载时期说明与致歉，同时公告《カタリナ編》翻译版预定于 2027 年 3 月末更新。",
+    "url": "https://mu-game.net/got/sien/"
+  },
+  {
+    "id": "demo-v2",
+    "date": "2026-10-31",
+    "source": "官网",
+    "title": "【体验版】体验版第二弹开放下载（后续追加 conca 渠道）",
+    "text": "官网 Special 页面开放体验版第二弹下载，并于 11 月 17 日追加 conca 渠道。",
+    "url": "https://mu-game.net/got/special/"
+  },
+  {
+    "id": "op-movie",
+    "date": "2026-10-26",
+    "source": "官网",
+    "title": "【影像公开】OP 开场影片正式公开",
+    "text": "官网 Special 页面公开本作开场动画（OP Movie）。",
+    "url": "https://mu-game.net/got/special/"
+  }
+]

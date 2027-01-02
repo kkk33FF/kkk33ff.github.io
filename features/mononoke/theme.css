@@ -330,7 +330,7 @@ body::before,body::after{content:none}
  color:var(--snow);
  background:
   linear-gradient(180deg,var(--night) 0%,rgba(14,49,90,.46) 22%,rgba(18,58,108,.44) 72%,var(--night) 100%),
-  url("art/story-bg.png") center bottom / cover no-repeat;
+  url("art/story-bg.webp") center bottom / cover no-repeat;
 }
 .mononoke-story::before{
  content:"";
@@ -883,7 +883,7 @@ body::before,body::after{content:none}
   min-height:36px;
  }
 
- /* Mobile hero uses hero-mobile.jpg which already has the vertical logo */
+ /* Mobile hero uses hero-mobile.webp which already has the vertical logo */
  #showcase .hero .title{
   grid-area:2 / 1;
   padding:10px 16px 14px;

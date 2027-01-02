@@ -1,0 +1,1374 @@
+/* 絢しき灯幻鏡のアリアス — Tiffany Blue × Snow Porcelain × Sakura Kaleidoscope (v2 Bespoke) */
+:root {
+ --tiffany: #38c6bf;
+ --tiffany-deep: #1b9f99;
+ --tiffany-light: #7de5df;
+ --tiffany-mist: rgba(56, 198, 191, .14);
+ --sakura: #e97ba6;
+ --sakura-soft: #fbd6e4;
+ --wisteria: #6c469a;
+ --gold: #c9a568;
+ --ink: #241b31;
+ --ink-soft: #574a68;
+ --ink-muted: #847794;
+ --paper: #f9fcfc;
+ --glass: rgba(255, 255, 255, .86);
+ --glass-strong: rgba(255, 255, 255, .96);
+ --line: rgba(56, 198, 191, .24);
+ --line-soft: rgba(108, 70, 154, .14);
+ --char-accent: #38c6bf;
+ --sans: 'Noto Sans TC', 'Noto Sans SC', 'Hiragino Sans', 'Microsoft YaHei', sans-serif;
+ --serif: 'Noto Serif TC', 'Noto Serif SC', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+}
+
+*, *::before, *::after {
+ box-sizing: border-box;
+}
+
+html {
+ scroll-behavior: smooth;
+ background: var(--paper);
+ scrollbar-color: rgba(56, 198, 191, .45) #f4fbfb;
+}
+
+body {
+ margin: 0;
+ background:
+  radial-gradient(ellipse 70% 50% at 10% 10%, rgba(125, 229, 223, .22), transparent 60%),
+  radial-gradient(ellipse 65% 48% at 92% 18%, rgba(251, 214, 228, .30), transparent 62%),
+  radial-gradient(ellipse 70% 55% at 80% 85%, rgba(56, 198, 191, .14), transparent 65%),
+  linear-gradient(180deg, #ffffff 0%, #f5fcfb 48%, #fbf6f9 100%);
+ color: var(--ink);
+ font-family: var(--sans);
+ -webkit-font-smoothing: antialiased;
+ overflow-x: hidden;
+}
+
+img {
+ display: block;
+ max-width: 100%;
+}
+
+button {
+ font: inherit;
+}
+
+/* Full-Viewport Interactive Sakura & Tiffany-Prism Canvas */
+#aya-canvas {
+ position: fixed;
+ inset: 0;
+ width: 100%;
+ height: 100%;
+ pointer-events: none;
+ z-index: 40;
+}
+
+@media (prefers-reduced-motion: reduce) {
+ #aya-canvas { display: none; }
+}
+
+/* Floating Glass Top Bar */
+.aya-topbar {
+ position: fixed;
+ top: 16px;
+ left: 50%;
+ transform: translateX(-50%);
+ width: min(1240px, calc(100% - 32px));
+ z-index: 60;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 16px;
+ padding: 10px 22px;
+ border-radius: 999px;
+ background: rgba(255, 255, 255, .82);
+ backdrop-filter: blur(20px);
+ -webkit-backdrop-filter: blur(20px);
+ border: 1px solid rgba(56, 198, 191, .32);
+ box-shadow: 0 12px 36px rgba(27, 159, 153, .10);
+}
+
+.aya-brand-links {
+ display: flex;
+ align-items: center;
+ gap: 18px;
+}
+
+.aya-brand-links a {
+ font-size: 13px;
+ letter-spacing: .06em;
+ color: var(--ink-soft);
+ text-decoration: none;
+ white-space: nowrap;
+ transition: color .2s ease;
+}
+
+.aya-brand-links a:hover {
+ color: var(--tiffany-deep);
+}
+
+.aya-nav {
+ display: flex;
+ align-items: center;
+ gap: 22px;
+}
+
+.aya-nav a,
+.aya-nav button {
+ appearance: none;
+ border: 0;
+ background: transparent;
+ padding: 4px 0;
+ font-size: 13px;
+ letter-spacing: .1em;
+ color: var(--ink-soft);
+ text-decoration: none;
+ cursor: pointer;
+ position: relative;
+ white-space: nowrap;
+ transition: color .2s ease;
+}
+
+.aya-nav a::after,
+.aya-nav button::after {
+ content: "";
+ position: absolute;
+ left: 0;
+ right: 0;
+ bottom: -2px;
+ height: 2px;
+ border-radius: 99px;
+ background: linear-gradient(90deg, var(--tiffany), var(--sakura));
+ transform: scaleX(0);
+ transform-origin: right;
+ transition: transform .28s cubic-bezier(.16, 1, .3, 1);
+}
+
+.aya-nav a:hover,
+.aya-nav button:hover {
+ color: var(--tiffany-deep);
+}
+
+.aya-nav a:hover::after,
+.aya-nav button:hover::after {
+ transform: scaleX(1);
+ transform-origin: left;
+}
+
+.aya-nav .is-news-btn {
+ padding: 6px 14px;
+ border-radius: 999px;
+ background: linear-gradient(135deg, var(--tiffany), #5ad5ce);
+ color: #fff;
+ font-weight: 500;
+ box-shadow: 0 4px 14px rgba(56, 198, 191, .32);
+}
+
+.aya-nav .is-news-btn::after { display: none; }
+.aya-nav .is-news-btn:hover {
+ color: #fff;
+ filter: brightness(1.05);
+}
+
+/* =========================================================
+   HERO — Full-Viewport Official-Inspired Tiffany-Blue Stage
+   ========================================================= */
+.aya-hero {
+ position: relative;
+ min-height: 100svh;
+ width: 100%;
+ display: flex;
+ flex-direction: column;
+ justify-content: flex-end;
+ overflow: hidden;
+ background: #fff;
+ isolation: isolate;
+}
+
+.aya-hero-media {
+ position: absolute;
+ inset: 0;
+ z-index: -2;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ background:
+  radial-gradient(circle at 52% 46%, #ffffff 0%, #f4fbfb 58%, #fceef4 100%);
+}
+
+.aya-hero-media img {
+ width: 100%;
+ height: 100%;
+ object-fit: cover;
+ object-position: center 22%;
+ cursor: zoom-in;
+}
+
+/* Soft snow-white + Tiffany mist edge vignette so ribbons & dock pop crisply */
+.aya-hero::after {
+ content: "";
+ position: absolute;
+ inset: 0;
+ z-index: -1;
+ pointer-events: none;
+ background:
+  linear-gradient(90deg, rgba(255, 255, 255, .86) 0%, rgba(255, 255, 255, .28) 18%, transparent 36%),
+  linear-gradient(0deg, rgba(248, 253, 253, .96) 0%, rgba(248, 253, 253, .52) 15%, transparent 34%);
+}
+
+/* Iconic Official Twin Vertical Tiffany-Blue Watercolor Ribbons */
+.aya-hero-ribbons {
+ position: absolute;
+ left: clamp(20px, 4.2vw, 68px);
+ top: clamp(88px, 12vh, 128px);
+ z-index: 10;
+ display: flex;
+ flex-direction: row-reverse;
+ align-items: flex-start;
+ gap: 14px;
+ pointer-events: none;
+}
+
+.aya-ribbon {
+ writing-mode: vertical-rl;
+ text-orientation: upright;
+ font-family: var(--serif);
+ font-size: clamp(19px, 2vw, 26px);
+ font-weight: 500;
+ letter-spacing: .28em;
+ color: #ffffff;
+ padding: 24px 13px;
+ background:
+  linear-gradient(180deg, rgba(114, 224, 218, .92) 0%, rgba(56, 198, 191, .94) 55%, rgba(34, 172, 166, .92) 100%);
+ box-shadow:
+  0 14px 36px rgba(34, 172, 166, .28),
+  0 0 0 1px rgba(255, 255, 255, .55) inset;
+ border-radius: 3px;
+ text-shadow: 0 2px 10px rgba(17, 108, 104, .32);
+ position: relative;
+}
+
+.aya-ribbon.is-second {
+ margin-top: 96px;
+ background:
+  linear-gradient(180deg, rgba(138, 232, 226, .90) 0%, rgba(56, 198, 191, .94) 60%, rgba(27, 159, 153, .92) 100%);
+}
+
+.aya-ribbon ruby rt {
+ font-size: .44em;
+ letter-spacing: .04em;
+ opacity: .92;
+}
+
+/* Official Floating Logo in Bottom-Right of Hero */
+.aya-hero-logo {
+ position: absolute;
+ right: clamp(20px, 4vw, 64px);
+ bottom: 96px;
+ z-index: 12;
+ width: clamp(200px, 23vw, 330px);
+ filter: drop-shadow(0 12px 32px rgba(255, 255, 255, .95)) drop-shadow(0 8px 24px rgba(56, 198, 191, .28));
+ pointer-events: none;
+}
+
+/* Floating Tiffany-Blue Bottom Dock on Hero */
+.aya-hero-dock {
+ position: relative;
+ z-index: 15;
+ width: min(1240px, calc(100% - 32px));
+ margin: 0 auto 22px;
+ padding: 14px 22px;
+ border-radius: 16px;
+ background: rgba(255, 255, 255, .86);
+ backdrop-filter: blur(22px);
+ -webkit-backdrop-filter: blur(22px);
+ border: 1px solid rgba(56, 198, 191, .34);
+ box-shadow: 0 18px 46px rgba(27, 159, 153, .12);
+ display: flex;
+ flex-wrap: wrap;
+ align-items: center;
+ justify-content: space-between;
+ gap: 16px;
+}
+
+.aya-hero-meta {
+ display: flex;
+ align-items: center;
+ flex-wrap: wrap;
+ gap: 14px;
+}
+
+.aya-release-pill {
+ display: inline-flex;
+ align-items: baseline;
+ gap: 8px;
+ padding: 6px 14px;
+ border-radius: 999px;
+ background: linear-gradient(135deg, rgba(56, 198, 191, .16), rgba(233, 123, 166, .12));
+ border: 1px solid rgba(56, 198, 191, .35);
+}
+
+.aya-release-pill strong {
+ font-family: var(--serif);
+ font-size: 18px;
+ color: var(--tiffany-deep);
+ letter-spacing: .06em;
+}
+
+.aya-release-pill span {
+ font-size: 12px;
+ color: var(--ink-soft);
+}
+
+.aya-ticker-btn {
+ appearance: none;
+ border: 0;
+ background: transparent;
+ display: inline-flex;
+ align-items: center;
+ gap: 10px;
+ padding: 4px 6px;
+ cursor: pointer;
+ text-align: left;
+ color: var(--ink);
+ font-size: 13px;
+ transition: color .2s ease;
+}
+
+.aya-ticker-btn:hover {
+ color: var(--tiffany-deep);
+}
+
+.aya-ticker-tag {
+ padding: 2px 8px;
+ border-radius: 4px;
+ background: var(--tiffany);
+ color: #fff;
+ font-size: 11px;
+ font-weight: 600;
+ letter-spacing: .08em;
+}
+
+.aya-ticker-date {
+ font-family: ui-monospace, Menlo, monospace;
+ font-size: 12px;
+ color: var(--tiffany-deep);
+}
+
+.aya-hero-actions {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 8px;
+}
+
+.aya-btn {
+ display: inline-flex;
+ align-items: center;
+ gap: 6px;
+ padding: 8px 15px;
+ border-radius: 999px;
+ border: 1px solid rgba(56, 198, 191, .42);
+ background: #fff;
+ color: var(--tiffany-deep);
+ font-size: 12px;
+ font-weight: 500;
+ letter-spacing: .08em;
+ text-decoration: none;
+ cursor: pointer;
+ transition: all .22s ease;
+}
+
+.aya-btn:hover {
+ background: var(--tiffany);
+ border-color: var(--tiffany);
+ color: #fff;
+ transform: translateY(-1px);
+ box-shadow: 0 6px 18px rgba(56, 198, 191, .28);
+}
+
+.aya-btn.is-primary {
+ background: linear-gradient(135deg, var(--tiffany), #58d5ce);
+ border-color: transparent;
+ color: #fff;
+}
+
+.aya-btn.is-primary:hover {
+ filter: brightness(1.06);
+}
+
+/* =========================================================
+   MAIN CONTAINER & SECTION HEADINGS
+   ========================================================= */
+.aya-main {
+ position: relative;
+ z-index: 10;
+ width: min(1240px, calc(100% - 32px));
+ margin: 0 auto;
+ padding: 48px 0 88px;
+ display: flex;
+ flex-direction: column;
+ gap: 56px;
+}
+
+.aya-section {
+ position: relative;
+ border-radius: 22px;
+ background: var(--glass);
+ backdrop-filter: blur(22px);
+ -webkit-backdrop-filter: blur(22px);
+ border: 1px solid var(--line);
+ box-shadow:
+  0 24px 64px rgba(27, 159, 153, .08),
+  0 2px 12px rgba(108, 70, 154, .04);
+ padding: 48px 46px;
+ overflow: hidden;
+}
+
+/* Tiffany-Blue + Sakura Prism Top Accent */
+.aya-section::before {
+ content: "";
+ position: absolute;
+ left: 0;
+ right: 0;
+ top: 0;
+ height: 3px;
+ background: linear-gradient(90deg, var(--tiffany) 0%, var(--tiffany-light) 42%, var(--sakura) 76%, var(--wisteria) 100%);
+}
+
+.aya-sec-head {
+ display: flex;
+ align-items: flex-end;
+ justify-content: space-between;
+ flex-wrap: wrap;
+ gap: 16px;
+ margin-bottom: 34px;
+ padding-bottom: 18px;
+ border-bottom: 1px solid var(--line);
+}
+
+.aya-sec-eyebrow {
+ margin: 0 0 6px;
+ font-size: 11px;
+ font-weight: 600;
+ letter-spacing: .28em;
+ text-transform: uppercase;
+ color: var(--tiffany-deep);
+}
+
+.aya-sec-title {
+ margin: 0;
+ font-family: var(--serif);
+ font-size: clamp(24px, 2.8vw, 34px);
+ font-weight: 600;
+ letter-spacing: .12em;
+ color: var(--ink);
+}
+
+/* =========================================================
+   SECTION 1: STORY — Vertical Tiffany Scroll × Editorial Split
+   ========================================================= */
+.aya-story-layout {
+ display: grid;
+ grid-template-columns: auto minmax(220px, .78fr) minmax(0, 1.55fr);
+ gap: 36px;
+ align-items: start;
+}
+
+.aya-story-vertical {
+ writing-mode: vertical-rl;
+ text-orientation: upright;
+ font-family: var(--serif);
+ font-size: 20px;
+ letter-spacing: .34em;
+ color: #fff;
+ padding: 26px 14px;
+ border-radius: 6px;
+ background: linear-gradient(180deg, var(--tiffany) 0%, #5fd8d1 65%, rgba(233, 123, 166, .82) 100%);
+ box-shadow: 0 16px 36px rgba(56, 198, 191, .24);
+ min-height: 280px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+}
+
+.aya-staff-card {
+ padding: 22px 24px;
+ border-radius: 14px;
+ background: linear-gradient(160deg, rgba(56, 198, 191, .08), rgba(251, 214, 228, .10));
+ border: 1px solid var(--line);
+}
+
+.aya-staff-card h3 {
+ margin: 0 0 14px;
+ font-family: var(--serif);
+ font-size: 16px;
+ color: var(--tiffany-deep);
+ letter-spacing: .12em;
+}
+
+.aya-staff-dl {
+ margin: 0;
+ display: grid;
+ gap: 10px;
+ font-size: 13px;
+}
+
+.aya-staff-dl div {
+ display: grid;
+ grid-template-columns: 74px minmax(0, 1fr);
+ gap: 10px;
+ padding-bottom: 8px;
+ border-bottom: 1px dashed rgba(56, 198, 191, .24);
+}
+
+.aya-staff-dl div:last-child {
+ border-bottom: 0;
+ padding-bottom: 0;
+}
+
+.aya-staff-dl dt {
+ color: var(--ink-muted);
+ font-size: 12px;
+}
+
+.aya-staff-dl dd {
+ margin: 0;
+ color: var(--ink);
+ font-weight: 500;
+}
+
+.aya-story-prose {
+ display: flex;
+ flex-direction: column;
+ gap: 18px;
+}
+
+.aya-story-para {
+ margin: 0;
+ font-size: 15.5px;
+ line-height: 2.02;
+ color: var(--ink);
+}
+
+.aya-story-para.is-quote {
+ padding: 14px 18px;
+ border-radius: 12px;
+ background: rgba(56, 198, 191, .08);
+ border-left: 3px solid var(--tiffany);
+ font-family: var(--serif);
+ font-size: 16.5px;
+ color: var(--tiffany-deep);
+}
+
+/* =========================================================
+   SECTION 2: CHARACTER — Kaleidoscope Mirror Showcase (NEW!)
+   ========================================================= */
+.aya-cast-layout {
+ display: grid;
+ grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr);
+ gap: 28px;
+ align-items: center;
+ min-height: 690px;
+}
+
+/* Left Vertical Alice-Motif Index Rail */
+.aya-rail {
+ grid-column: 1 / -1;
+ display: flex;
+ gap: 10px;
+ overflow-x: auto;
+ padding: 3px 2px 10px;
+}
+
+.aya-rail > button {flex: 1 0 auto;}
+
+.aya-rail-btn {
+ appearance: none;
+ border: 1px solid var(--line-soft);
+ background: rgba(255, 255, 255, .75);
+ border-radius: 14px;
+ padding: 8px 12px 8px 8px;
+ display: flex;
+ align-items: center;
+ gap: 12px;
+ cursor: pointer;
+ text-align: left;
+ color: var(--ink-soft);
+ transition: all .26s cubic-bezier(.16, 1, .3, 1);
+}
+
+.aya-rail-btn:hover {
+ border-color: var(--tiffany);
+ background: #fff;
+ transform: translateY(-2px);
+}
+
+.aya-rail-btn.is-active {
+ border-color: var(--tiffany);
+ background: linear-gradient(135deg, rgba(56, 198, 191, .16), rgba(255, 255, 255, .96));
+ color: var(--ink);
+ box-shadow: 0 10px 26px rgba(56, 198, 191, .18);
+ transform: translateY(-2px);
+}
+
+.aya-rail-avatar {
+ width: 52px;
+ height: 52px;
+ flex: 0 0 52px;
+ border-radius: 10px;
+ overflow: hidden;
+ background: radial-gradient(circle at 50% 28%, color-mix(in srgb, var(--c-accent) 22%, #fff), #f2f9f9);
+ border: 1px solid rgba(56, 198, 191, .28);
+}
+
+.aya-rail-avatar img {
+ width: 100%;
+ height: 100%;
+ object-fit: cover;
+ object-position: 50% 6%;
+ transform: scale(1.22);
+ transform-origin: 50% 10%;
+}
+
+.aya-rail-text strong {
+ display: block;
+ font-family: var(--serif);
+ font-size: 16px;
+ font-weight: 600;
+ letter-spacing: .08em;
+ color: var(--ink);
+}
+
+.aya-rail-text span {
+ display: block;
+ font-size: 11px;
+ color: var(--tiffany-deep);
+ letter-spacing: .08em;
+ margin-top: 2px;
+}
+
+/* Center Huge Full-Height Portrait + Rotating Kaleidoscope Mirror Ring */
+.aya-mirror-stage {
+ position: relative;
+ height: clamp(560px, 69vw, 790px);
+ display: flex;
+ align-items: flex-end;
+ justify-content: center;
+ isolation: isolate;
+}
+
+.aya-kaleidoscope-svg {
+ position: absolute;
+ width: min(520px, 96%);
+ height: min(520px, 96%);
+ top: 50%;
+ left: 50%;
+ transform: translate(-50%, -50%);
+ z-index: -1;
+ pointer-events: none;
+ animation: aya-spin-slow 46s linear infinite;
+ opacity: .78;
+}
+
+@keyframes aya-spin-slow {
+ from { transform: translate(-50%, -50%) rotate(0deg); }
+ to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.aya-mirror-glow {
+ position: absolute;
+ width: 420px;
+ height: 420px;
+ top: 48%;
+ left: 50%;
+ transform: translate(-50%, -50%);
+ border-radius: 50%;
+ background: radial-gradient(circle, color-mix(in srgb, var(--char-accent) 24%, rgba(56, 198, 191, .16)) 0%, transparent 70%);
+ z-index: -2;
+ pointer-events: none;
+ transition: background .5s ease;
+}
+
+.aya-motif-watermark {
+ position: absolute;
+ right: 2%;
+ top: 4%;
+ writing-mode: vertical-rl;
+ font-family: var(--serif);
+ font-size: 52px;
+ font-weight: 600;
+ letter-spacing: .24em;
+ color: color-mix(in srgb, var(--char-accent) 16%, transparent);
+ z-index: -1;
+ pointer-events: none;
+ user-select: none;
+}
+
+.aya-portrait-wrap {
+ position: relative;
+ width: 100%;
+ height: 100%;
+ display: flex;
+ align-items: flex-end;
+ justify-content: center;
+}
+
+.aya-portrait-img {
+ height: 100%;
+ width: 100%;
+ max-width: none;
+ object-fit: contain;
+ object-position: center bottom;
+ filter: drop-shadow(0 18px 34px rgba(27, 159, 153, .16)) drop-shadow(0 10px 24px rgba(36, 27, 49, .14));
+ cursor: zoom-in;
+}
+
+.aya-portrait-img.is-exiting {
+ position: absolute;
+ bottom: 0;
+ pointer-events: none;
+}
+
+/* Right Floating Dossier Card */
+.aya-dossier {
+ padding: 28px 30px;
+ border-radius: 18px;
+ background: rgba(255, 255, 255, .90);
+ border: 1px solid rgba(56, 198, 191, .28);
+ box-shadow: 0 18px 44px rgba(27, 159, 153, .08);
+}
+
+.aya-dossier-badge {
+ display: inline-flex;
+ align-items: center;
+ gap: 8px;
+ padding: 5px 13px;
+ border-radius: 999px;
+ background: linear-gradient(135deg, var(--tiffany), #65dcd5);
+ color: #fff;
+ font-size: 12px;
+ font-weight: 500;
+ letter-spacing: .1em;
+ margin-bottom: 14px;
+}
+
+.aya-dossier-name {
+ display: flex;
+ align-items: baseline;
+ flex-wrap: wrap;
+ gap: 10px;
+}
+
+.aya-dossier-name h3 {
+ margin: 0;
+ font-family: var(--serif);
+ font-size: 36px;
+ font-weight: 600;
+ letter-spacing: .1em;
+ color: var(--ink);
+}
+
+.aya-dossier-name span {
+ font-size: 13px;
+ color: var(--ink-muted);
+ letter-spacing: .14em;
+}
+
+.aya-dossier-catch {
+ margin: 8px 0 0;
+ font-family: var(--serif);
+ font-size: 15px;
+ color: var(--tiffany-deep);
+ font-weight: 500;
+}
+
+.aya-voice-box {
+ margin: 16px 0 18px;
+ padding: 14px 16px;
+ border-radius: 12px;
+ background: linear-gradient(135deg, rgba(56, 198, 191, .10), rgba(251, 214, 228, .12));
+ border-left: 3px solid var(--tiffany);
+ font-family: var(--serif);
+ font-size: 14.5px;
+ line-height: 1.8;
+ color: var(--ink);
+}
+
+.aya-voice-box small {
+ display: block;
+ margin-top: 4px;
+ font-family: var(--sans);
+ font-size: 12px;
+ color: var(--ink-muted);
+}
+
+.aya-dossier-dl {
+ margin: 0 0 18px;
+ border-top: 1px solid var(--line);
+}
+
+.aya-dossier-dl div {
+ display: grid;
+ grid-template-columns: 72px minmax(0, 1fr);
+ gap: 12px;
+ padding: 9px 0;
+ border-bottom: 1px solid var(--line);
+ font-size: 13px;
+}
+
+.aya-dossier-dl dt {
+ color: var(--ink-muted);
+}
+
+.aya-dossier-dl dd {
+ margin: 0;
+ color: var(--ink);
+ font-weight: 500;
+}
+
+.aya-dossier-bio {
+ margin: 0 0 18px;
+ font-size: 14px;
+ line-height: 1.98;
+ color: #362a44;
+}
+
+.aya-dossier-foot {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 12px;
+}
+
+.aya-step-btns {
+ display: flex;
+ gap: 8px;
+}
+
+.aya-step-btns button {
+ width: 36px;
+ height: 36px;
+ border-radius: 999px;
+ border: 1px solid var(--line);
+ background: #fff;
+ color: var(--tiffany-deep);
+ cursor: pointer;
+ display: grid;
+ place-items: center;
+ transition: all .2s ease;
+}
+
+.aya-step-btns button:hover {
+ background: var(--tiffany);
+ border-color: var(--tiffany);
+ color: #fff;
+}
+
+/* =========================================================
+   SECTION 3: GALLERY — Split-Mirror CG Theater + Bilingual Text
+   ========================================================= */
+.aya-cg-theater {
+ display: grid;
+ grid-template-columns: minmax(0, 1fr);
+ gap: 14px;
+ align-items: stretch;
+}
+
+.aya-cg-stage {
+ position: relative;
+ border-radius: 16px;
+ overflow: hidden;
+ background: #0f1d24;
+ border: 1px solid rgba(56, 198, 191, .35);
+ box-shadow: 0 18px 46px rgba(27, 159, 153, .14);
+ cursor: zoom-in;
+}
+
+.aya-cg-stage img {
+ width: 100%;
+ height: auto;
+ transition: transform .5s cubic-bezier(.16, 1, .3, 1);
+}
+
+.aya-cg-stage:hover img {
+ transform: scale(1.025);
+}
+
+.aya-cg-zoom-badge {
+ position: absolute;
+ right: 14px;
+ bottom: 14px;
+ padding: 5px 12px;
+ border-radius: 999px;
+ background: rgba(255, 255, 255, .88);
+ backdrop-filter: blur(8px);
+ color: var(--tiffany-deep);
+ font-size: 12px;
+ font-weight: 500;
+ pointer-events: none;
+}
+
+.aya-cg-script {
+ display: flex;
+ flex-direction: column;
+ justify-content: space-between;
+ padding: 26px 28px;
+ border-radius: 16px;
+ background: linear-gradient(160deg, rgba(255, 255, 255, .94), rgba(240, 252, 251, .92));
+ border: 1px solid var(--line);
+}
+
+.aya-cg-num {
+ font-family: ui-monospace, Menlo, monospace;
+ font-size: 12px;
+ letter-spacing: .2em;
+ color: var(--tiffany-deep);
+ margin-bottom: 6px;
+}
+
+.aya-cg-title {
+ margin: 0 0 16px;
+ font-family: var(--serif);
+ font-size: 22px;
+ color: var(--ink);
+ letter-spacing: .08em;
+}
+
+.aya-cg-lines {
+ display: flex;
+ flex-direction: column;
+ gap: 14px;
+ margin-bottom: 20px;
+}
+
+.aya-cg-line {
+ padding: 14px 16px;
+ border-radius: 12px;
+ background: #fff;
+ border: 1px solid rgba(56, 198, 191, .22);
+ border-left: 3px solid var(--tiffany);
+}
+
+.aya-cg-speaker {
+ font-size: 12px;
+ font-weight: 600;
+ letter-spacing: .1em;
+ color: var(--tiffany-deep);
+ margin-bottom: 5px;
+}
+
+.aya-cg-line p {
+ margin: 0;
+ font-size: 14.5px;
+ line-height: 1.9;
+ color: var(--ink);
+}
+
+.aya-cg-note {
+ margin: 0;
+ font-size: 12px;
+ line-height: 1.75;
+ color: var(--ink-muted);
+}
+
+.aya-cg-strip {
+ display: grid;
+ grid-template-columns: repeat(5, minmax(0, 1fr));
+ gap: 12px;
+
+}
+
+.aya-cg-thumb {
+ appearance: none;
+ border: 2px solid transparent;
+ padding: 0;
+ border-radius: 12px;
+ overflow: hidden;
+ background: #fff;
+ cursor: pointer;
+ text-align: left;
+ box-shadow: 0 6px 18px rgba(36, 27, 49, .06);
+ transition: all .24s ease;
+}
+
+.aya-cg-thumb img {
+ width: 100%;
+ aspect-ratio: 16 / 9;
+ object-fit: cover;
+ filter: saturate(.72);
+ transition: filter .24s ease, transform .3s ease;
+}
+
+.aya-cg-thumb span {
+ display: block;
+ padding: 7px 10px;
+ font-size: 12px;
+ color: var(--ink-soft);
+ white-space: nowrap;
+ overflow: hidden;
+ text-overflow: ellipsis;
+}
+
+.aya-cg-thumb:hover img,
+.aya-cg-thumb.is-active img {
+ filter: saturate(1);
+ transform: scale(1.03);
+}
+
+.aya-cg-thumb.is-active {
+ border-color: var(--tiffany);
+ box-shadow: 0 10px 26px rgba(56, 198, 191, .24);
+}
+
+.aya-cg-thumb.is-active span {
+ color: var(--tiffany-deep);
+ font-weight: 600;
+}
+
+/* =========================================================
+   SECTION 4: PRODUCT & STORE BONUSES — Tabbed Showcase
+   ========================================================= */
+.aya-product-heading {font: 600 1.1rem var(--serif); margin: 0 0 14px;}
+
+.aya-shop-details {margin-top: 26px; border-top: 1px solid var(--line);}
+.aya-shop-details > summary {padding: 16px 0; cursor: pointer; font-weight: 600; color: var(--tiffany-deep);}
+
+.aya-editions-grid {
+ display: grid;
+ grid-template-columns: repeat(3, minmax(0, 1fr));
+ gap: 22px;
+}
+
+.aya-ed-card {
+ border-radius: 16px;
+ background: #fff;
+ border: 1px solid var(--line);
+ overflow: hidden;
+ display: flex;
+ flex-direction: column;
+ box-shadow: 0 10px 28px rgba(27, 159, 153, .06);
+}
+
+.aya-ed-art {
+ background: linear-gradient(160deg, #f3fbfb, #fdf5f8);
+ padding: 18px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ height: 270px;
+ cursor: zoom-in;
+}
+
+.aya-ed-art img {
+ max-height: 100%;
+ width: auto;
+ object-fit: contain;
+ border-radius: 6px;
+ box-shadow: 0 10px 24px rgba(36, 27, 49, .12);
+}
+
+.aya-ed-body {
+ padding: 20px 22px 24px;
+ display: flex;
+ flex-direction: column;
+ gap: 10px;
+ flex: 1;
+}
+
+.aya-ed-price {
+ display: inline-block;
+ font-family: var(--serif);
+ font-size: 18px;
+ font-weight: 600;
+ color: var(--tiffany-deep);
+}
+
+.aya-ed-body h3 {
+ margin: 0;
+ font-family: var(--serif);
+ font-size: 19px;
+ color: var(--ink);
+}
+
+.aya-ed-body p {
+ margin: 0;
+ font-size: 13.5px;
+ line-height: 1.85;
+ color: var(--ink-soft);
+}
+
+.aya-shops-grid {
+ display: grid;
+ grid-template-columns: repeat(2, minmax(0, 1fr));
+ gap: 18px;
+}
+
+.aya-shop-card {
+ border-radius: 16px;
+ background: #fff;
+ border: 1px solid var(--line);
+ padding: 20px 22px;
+ display: grid;
+ grid-template-columns: minmax(0, 1fr) auto;
+ gap: 16px;
+ align-items: start;
+}
+
+.aya-shop-card.no-img {
+ grid-template-columns: 1fr;
+}
+
+.aya-shop-card h4 {
+ margin: 0 0 4px;
+ font-family: var(--serif);
+ font-size: 17px;
+ color: var(--ink);
+}
+
+.aya-shop-set {
+ font-size: 12px;
+ font-weight: 600;
+ color: var(--tiffany-deep);
+ letter-spacing: .06em;
+ margin-bottom: 10px;
+}
+
+.aya-shop-card p {
+ margin: 0 0 12px;
+ font-size: 13px;
+ line-height: 1.82;
+ color: var(--ink-soft);
+}
+
+.aya-shop-img {
+ width: 112px;
+ height: 112px;
+ border-radius: 10px;
+ object-fit: cover;
+ border: 1px solid var(--line);
+ cursor: zoom-in;
+}
+
+/* =========================================================
+   NEWS DRAWER & IMAGE LIGHTBOX
+   ========================================================= */
+.aya-modal-backdrop {
+ position: fixed;
+ inset: 0;
+ z-index: 90;
+ background: rgba(24, 48, 52, .45);
+ backdrop-filter: blur(8px);
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ padding: 20px;
+}
+
+.aya-modal-backdrop[hidden] {
+ display: none;
+}
+
+.aya-news-sheet {
+ width: min(760px, 100%);
+ max-height: 84vh;
+ border-radius: 20px;
+ background: #fff;
+ border: 1px solid rgba(56, 198, 191, .38);
+ box-shadow: 0 32px 96px rgba(20, 66, 68, .24);
+ display: flex;
+ flex-direction: column;
+ overflow: hidden;
+}
+
+.aya-sheet-head {
+ padding: 18px 24px;
+ border-bottom: 1px solid var(--line);
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ background: linear-gradient(90deg, rgba(56, 198, 191, .12), rgba(251, 214, 228, .12));
+}
+
+.aya-sheet-head h3 {
+ margin: 0;
+ font-family: var(--serif);
+ font-size: 20px;
+ color: var(--ink);
+}
+
+.aya-close-btn {
+ width: 34px;
+ height: 34px;
+ border-radius: 999px;
+ border: 1px solid var(--line);
+ background: #fff;
+ color: var(--ink);
+ font-size: 20px;
+ cursor: pointer;
+ display: grid;
+ place-items: center;
+}
+
+.aya-close-btn:hover {
+ background: var(--tiffany);
+ border-color: var(--tiffany);
+ color: #fff;
+}
+
+.aya-news-list {
+ padding: 16px 24px 24px;
+ overflow-y: auto;
+ display: flex;
+ flex-direction: column;
+ gap: 12px;
+}
+
+.aya-news-row {
+ display: block;
+ padding: 14px 16px;
+ border-radius: 12px;
+ border: 1px solid var(--line);
+ background: #fbffff;
+ text-decoration: none;
+ color: var(--ink);
+ transition: border-color .2s ease, transform .2s ease;
+}
+
+.aya-news-row:hover {
+ border-color: var(--tiffany);
+ transform: translateY(-1px);
+}
+
+.aya-news-row-top {
+ display: flex;
+ align-items: center;
+ gap: 10px;
+ margin-bottom: 6px;
+ font-size: 12px;
+}
+
+.aya-news-row-top time {
+ font-family: ui-monospace, Menlo, monospace;
+ color: var(--tiffany-deep);
+ font-weight: 600;
+}
+
+.aya-news-row-top em {
+ font-style: normal;
+ padding: 1px 8px;
+ border-radius: 99px;
+ background: rgba(56, 198, 191, .14);
+ color: var(--tiffany-deep);
+}
+
+.aya-news-row strong {
+ display: block;
+ font-size: 14.5px;
+ margin-bottom: 4px;
+}
+
+.aya-news-row p {
+ margin: 0;
+ font-size: 13px;
+ line-height: 1.72;
+ color: var(--ink-soft);
+}
+
+.aya-lightbox-img {
+ max-width: 92vw;
+ max-height: 88vh;
+ background: transparent;
+ object-fit: contain;
+ border: 0;
+}
+
+#aya-lightbox {background: rgba(12, 23, 28, .86); cursor: zoom-out;}
+
+/* Footer */
+.aya-footer {
+ text-align: center;
+ padding: 36px 16px 56px;
+ font-size: 13px;
+ color: var(--ink-muted);
+ border-top: 1px solid var(--line);
+}
+
+.aya-footer a {
+ color: var(--tiffany-deep);
+ text-decoration: none;
+ margin: 0 8px;
+}
+
+.aya-footer a:hover {
+ text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 1040px) {
+ .aya-cast-layout {
+  grid-template-columns: 1fr;
+  min-height: auto;
+ }
+ .aya-rail {
+  flex-direction: row;
+  overflow-x: auto;
+  padding-bottom: 6px;
+ }
+ .aya-rail-btn {
+  flex: 0 0 auto;
+ }
+ .aya-mirror-stage {
+  height: clamp(440px, 108vw, 700px);
+ }
+ .aya-cg-theater {
+  grid-template-columns: 1fr;
+ }
+ .aya-editions-grid {
+  grid-template-columns: 1fr;
+ }
+ .aya-shops-grid {
+  grid-template-columns: 1fr;
+ }
+}
+
+@media (max-width: 820px) {
+ .aya-topbar {
+  padding: 8px 14px;
+ }
+ .aya-nav {
+  gap: 12px;
+  overflow-x: auto;
+ }
+ .aya-section {
+  padding: 32px 20px;
+ }
+ .aya-story-layout {
+  grid-template-columns: 1fr;
+ }
+ .aya-story-vertical {
+  writing-mode: horizontal-tb;
+  min-height: auto;
+  padding: 12px 18px;
+  font-size: 16px;
+  letter-spacing: .16em;
+ }
+ .aya-hero-ribbons {
+  top: 76px;
+  left: 14px;
+ }
+ .aya-ribbon {
+  font-size: 16px;
+  padding: 14px 9px;
+ }
+ .aya-ribbon.is-second {
+  margin-top: 48px;
+ }
+ .aya-hero-logo {
+  width: 175px;
+  bottom: 136px;
+  right: 14px;
+ }
+ .aya-cg-strip {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+ }
+}

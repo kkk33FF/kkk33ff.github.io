@@ -12,7 +12,7 @@ const featureData = (() => {
  return {
   work:{
    name:'勿怪之契', original:'勿ノ怪契リ', date:'2027.03.25', dateNote:'繁中版預定',
-   hero:'art/hero.jpg', logo:'art/logo.png',
+   hero:'art/hero.webp', logo:'art/logo.png',
    links:[['繁中版公告',traditionalRelease],['日版官网',site],['Nintendo eShop','https://store-jp.nintendo.com/item/software/D70010000089052']],
    footer:[['官方 X','https://x.com/mononok_otomate'],['日版官网',site]],
    castSource:['傑仕登繁中角色介紹',traditionalRelease], news:true,

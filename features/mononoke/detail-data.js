@@ -21,7 +21,7 @@
 
  const heroArt = document.querySelector('.hero > a');
  heroArt.innerHTML = `<picture>
-  <source media="(max-width:620px)" srcset="art/hero-mobile.jpg">
+  <source media="(max-width:620px)" srcset="art/hero-mobile.webp">
   <img src="${work.hero}" width="1920" height="1369" fetchpriority="high" alt="${work.name}主视觉">
  </picture>`;
 
