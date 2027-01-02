@@ -1,0 +1,487 @@
+  <!DOCTYPE html>
+  <html lang="zh-CN"  data-theme-mode="true">
+  <head>
+    <script src="/custom/street-scene.js"></script>
+  <meta charset="utf-8">
+  
+  
+  
+  <script>window.REIMU_CONFIG = {};window.REIMU_CONFIG.icon_font = '4552607_q6arz11dnbh';window.REIMU_CONFIG.clipboard_tips = {"success":{"zh-CN":"复制成功 (*^▽^*)"},"fail":{"zh-CN":"复制失败 (ﾟ⊿ﾟ)ﾂ"},"copyright":{"enable":false,"count":50,"license_type":"by-nc-sa"}};window.REIMU_CONFIG.clipboard_tips.copyright.content = '本博客所有文章除特别声明外，均采用 BY-NC-SA 许可协议。转载请注明出处！';window.REIMU_CONFIG.code_block = {"expand":true};window.REIMU_CONFIG.base = 'https://square33.top';window.REIMU_CONFIG.relative = '/';window.REIMU_CONFIG.dark_mode = {"button":false,"mode":true};</script>
+  <title>
+    square
+  </title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="preload" href="//at.alicdn.com/t/c/font_4552607_q6arz11dnbh.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <meta name="description" content="记录生活、游戏与技术的个人博客。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="square">
+<meta property="og:url" content="https://square33.top/page/2/index.html">
+<meta property="og:site_name" content="square">
+<meta property="og:description" content="记录生活、游戏与技术的个人博客。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://square33.top/images/banner.webp">
+<meta property="article:author" content="square">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://square33.top/images/banner.webp">
+    <link rel="shortcut icon" href="/custom/square-mark.svg">
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  <link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'" href="https://npm.webcache.cn/photoswipe@5.4.4/dist/photoswipe.css" integrity="sha384-IfxC36XL/toUyJ939C73PcgMuRzAZuIzZxE38drsmO5p6jD7ei+Zx/1oA/0l8ysE" crossorigin="anonymous">
+    <link rel="stylesheet" href="/custom/effects.css?v=10"><link rel="stylesheet" href="/custom/reimu-square.css?v=30">
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+  <body>
+      <canvas class="square-water" aria-hidden="true" hidden></canvas><script src="/custom/water-entry.js"></script><div id="square-scene"><div id="web_bg" class="bg-animation" aria-hidden="true"></div></div>
+    <div id="copy-tooltip"></div>
+<div id="heatmap-tooltip"></div>
+
+
+    <div id="container">
+      <div id="wrap">
+        <div id="header-nav">
+  <nav id="main-nav" aria-label="Primary navigation">
+        <a class="main-nav-link-wrap" href="/">
+          <span class="main-nav-link">首页</span>
+        </a>
+        <a class="main-nav-link-wrap" href="/archives/">
+          <span class="main-nav-link">归档</span>
+        </a>
+        <a class="main-nav-link-wrap" href="/categories/">
+          <span class="main-nav-link">分类</span>
+        </a>
+        <a class="main-nav-link-wrap" href="/games/">
+          <span class="main-nav-link">作品手记</span>
+        </a>
+        <a class="main-nav-link-wrap" href="/about/">
+          <span class="main-nav-link">关于</span>
+        </a>
+    <a id="main-nav-toggle" class="nav-icon" aria-label="Toggle navigation" role="button"></a>
+  </nav>
+  <nav id="sub-nav" aria-label="Secondary navigation">
+  </nav>
+</div>
+<header id="header" aria-label="Site header">
+      <picture>
+      </picture>
+        <img  fetchpriority="high" src="/custom/images/tokyo-street-sunset.webp" alt="">
+  <div id="header-outer">
+    <div id="header-title">
+          <span id="logo">
+            <h1 data-aos="slide-up">square</h1>
+          </span>
+        <h2 id="subtitle-wrap" data-aos="slide-down">
+              <span id="subtitle">致遥不可及彼方的你</span>
+        </h2>
+    </div>
+  </div>
+</header>
+
+        <div id="content" aria-label="Page content" class="sidebar-left"  >
+          <aside id="sidebar" aria-label="Sidebar">
+  <div class="sidebar-wrapper-container ">
+    
+  <div class="sidebar-wrapper">
+    <div class="sidebar-wrap" data-aos="fade-up">
+        <div class="sidebar-author">
+  <img data-src="/avatar/square-avatar.webp" data-sizes="auto" alt="square" class="lazyload">
+  <div class="sidebar-author-name">square</div>
+  <div class="sidebar-description">记录生活、游戏与技术的个人博客。</div>
+</div>
+<div class="sidebar-state">
+  <div class="sidebar-state-article">
+    <div>文章</div>
+    <div class="sidebar-state-number">18</div>
+  </div>
+  <div class="sidebar-state-category">
+    <div>分类</div>
+    <div class="sidebar-state-number">2</div>
+  </div>
+  <div class="sidebar-state-tag">
+    <div>标签</div>
+    <div class="sidebar-state-number">8</div>
+  </div>
+</div>
+<div class="sidebar-social" style="margin-bottom: 20px;">
+</div>
+
+    </div>
+  </div>
+  <div class="sidebar-widget">
+        <div class="widget-wrapper">
+    <div class="widget-wrap" data-aos="fade-up">
+      <h3 class="widget-title">分类</h3>
+      <div class="widget">
+        <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%AE%A3%E4%BC%A0%E8%BD%AC%E5%8F%91/" title="宣传转发">宣传转发</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E7%94%9F%E6%B4%BB/" title="生活">生活</a></li></ul>
+      </div>
+    </div>
+  </div>
+
+        <div class="widget-wrapper">
+    <div class="widget-wrap" data-aos="fade-up">
+      <h3 class="widget-title">最新文章</h3>
+      <div class="widget">
+        <ul>
+            <li>
+              <a href="/posts/2027/01/02/astraea-new-year-voice-2027/" title="阿斯特賴亞的罪咎 · 新年ボイス">阿斯特賴亞的罪咎 · 新年ボイス</a>
+            </li>
+            <li>
+              <a href="/posts/2027/01/01/olympia-new-year-2027/" title="奥林匹亚的晚宴 Catharsis · 天女岛的新年贺卡">奥林匹亚的晚宴 Catharsis · 天女岛的新年贺卡</a>
+            </li>
+            <li>
+              <a href="/posts/2027/01/01/shinrei-new-year-2027/" title="神隷心中 · 2027 新年寄語與 Q 版角色公開">神隷心中 · 2027 新年寄語與 Q 版角色公開</a>
+            </li>
+            <li>
+              <a href="/posts/2027/01/01/aya-ari-new-year-2027/" title="絢しき灯幻鏡のアリアス · 斎葉的新年賀圖">絢しき灯幻鏡のアリアス · 斎葉的新年賀圖</a>
+            </li>
+            <li>
+              <a href="/posts/2026/12/31/astraea-year-end-voice-2026/" title="阿斯特賴亞的罪咎 · 年末ボイス">阿斯特賴亞的罪咎 · 年末ボイス</a>
+            </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  </div>
+  </div>
+</aside>
+
+          <section id="main" aria-label="Main content">      <div class="post-wrapper">
+  <div class="post-wrap left" data-aos="fade-up">
+      <a class="post-link" href="/posts/2026/12/18/aya-ari-bslog-202702/" aria-label="絢しき灯幻鏡のアリアス · B&#39;s-LOG 2027 年 2 月號" title="絢しき灯幻鏡のアリアス · B&#39;s-LOG 2027 年 2 月號"></a>
+    <div class="post-cover left">
+        <img data-src="/custom/images/covers/aya-ari-bslog-202702.webp" data-sizes="auto" alt="絢しき灯幻鏡のアリアス · B&#39;s-LOG 2027 年 2 月號" class="lazyload">
+    </div>
+    <div class="post-info">
+      <div class="post-meta">
+        <span><span class="icon-calendar"></span>2026-12-18</span>
+        <span><span class="icon-pencil"></span>6.9k 字</span>
+        <span><span class="icon-clock"></span>24 分钟</span>
+      </div>
+      <h2 class="post-title">絢しき灯幻鏡のアリアス · B&#39;s-LOG 2027 年 2 月號</h2>
+      <article class="post-article">
+          《B’s-LOG》2027 年 2 月號於 2026 年 12 月 18 日發售。第 38–45 頁刊登《絢しき灯幻鏡のアリアス》特集，收錄清白かりん繪製的特裝版封面、世界觀與角色介紹、事件 CG 與劇情、開發訪談及全新角色寄語。
+購買雜誌 · KADOKAWA 官方商店 · 遊戲專題
+      </article>
+    </div>
+  </div>
+</div>
+      <div class="post-wrapper">
+  <div class="post-wrap right" data-aos="fade-up">
+      <a class="post-link" href="/posts/2026/12/18/genroh-bslog-202702/" aria-label="源狼 GENROH · B&#39;s-LOG 2027 年 2 月号" title="源狼 GENROH · B&#39;s-LOG 2027 年 2 月号"></a>
+    <div class="post-cover right">
+        <img data-src="/custom/images/covers/genroh-bslog-202702.webp" data-sizes="auto" alt="源狼 GENROH · B&#39;s-LOG 2027 年 2 月号" class="lazyload">
+    </div>
+    <div class="post-info">
+      <div class="post-meta">
+        <span><span class="icon-calendar"></span>2026-12-18</span>
+        <span><span class="icon-pencil"></span>1.2k 字</span>
+        <span><span class="icon-clock"></span>5 分钟</span>
+      </div>
+      <h2 class="post-title">源狼 GENROH · B&#39;s-LOG 2027 年 2 月号</h2>
+      <article class="post-article">
+          《B’s-LOG》2027 年 2 月號（2026 年 12 月 18 日發售）第 36–37 頁，《源狼 GENROH for Nintendo Switch》特集。
+購買雜誌 · Amazon 日本 Kindle 版
+
+
+
+
+
+譯譯譯
+
+
+
+中村龍德全新繪製 特裝版封面插圖抵達！
+
+
+
+讓 Otomate 的名作跨越時代、以 Nintendo Switch 遊戲之姿再度登場的「Otomate Graffiti」企劃。作為第 14 彈，以源平時代為舞台的歷史戀愛 ADV《源狼 GENROH》即將推出。一起來看看美麗的特裝版封面插圖，以及故事與登場人物介紹吧！
+
+
+
+對應平台：Nintendo
+      </article>
+    </div>
+  </div>
+</div>
+      <div class="post-wrapper">
+  <div class="post-wrap left" data-aos="fade-up">
+      <a class="post-link" href="/posts/2026/12/18/astraea-bslog-2027-02/" aria-label="阿斯特賴亞的罪咎 · B&#39;s-LOG 2027年2月號（リアム＆ロレンツォ＋書き下ろしSS）" title="阿斯特賴亞的罪咎 · B&#39;s-LOG 2027年2月號（リアム＆ロレンツォ＋書き下ろしSS）"></a>
+    <div class="post-cover left">
+        <img data-src="/custom/images/covers/astraea-bslog-2027-02.webp" data-sizes="auto" alt="阿斯特賴亞的罪咎 · B&#39;s-LOG 2027年2月號（リアム＆ロレンツォ＋書き下ろしSS）" class="lazyload">
+    </div>
+    <div class="post-info">
+      <div class="post-meta">
+        <span><span class="icon-calendar"></span>2026-12-18</span>
+        <span><span class="icon-pencil"></span>3.4k 字</span>
+        <span><span class="icon-clock"></span>12 分钟</span>
+      </div>
+      <h2 class="post-title">阿斯特賴亞的罪咎 · B&#39;s-LOG 2027年2月號（リアム＆ロレンツォ＋書き下ろしSS）</h2>
+      <article class="post-article">
+          2026 年 12 月 18 日發售的《B’s-LOG 2027 年 2 月號》（p.046–049）刊登了 Nintendo Switch 乙女遊戲《アストライアの罪咎》（中文譯名：《阿斯特賴亞的罪咎》
+日版預定 2027 年 3 月 25 日發售、繁體中文版由傑仕登代理並預定 2027 年內推出）專題報導本期介紹了 4 名sub角色（ダリウス・ロワイエ／CV.山路和弘、ニーノ・ランベルティーニ／CV.高橋広樹、アーサー・エインズワース／CV.福山潤、レスター・フォックス／CV.近藤隆）並聚焦攻略角色リアム・レミントン（CV.小西克幸）與ロレンツォ・カルヴァノ（CV.古川 慎）的 CG、Q&amp;
+      </article>
+    </div>
+  </div>
+</div>
+      <div class="post-wrapper">
+  <div class="post-wrap right" data-aos="fade-up">
+      <a class="post-link" href="/posts/2026/12/18/olympia-bslog-202702/" aria-label="奥林匹亚的晚宴 Catharsis · B&#39;s-LOG 2027 年展望" title="奥林匹亚的晚宴 Catharsis · B&#39;s-LOG 2027 年展望"></a>
+    <div class="post-cover right">
+        <img data-src="/custom/images/covers/olympia-bslog-202702.webp" data-sizes="auto" alt="奥林匹亚的晚宴 Catharsis · B&#39;s-LOG 2027 年展望" class="lazyload">
+    </div>
+    <div class="post-info">
+      <div class="post-meta">
+        <span><span class="icon-calendar"></span>2026-12-18</span>
+        <span><span class="icon-pencil"></span>409 字</span>
+        <span><span class="icon-clock"></span>2 分钟</span>
+      </div>
+      <h2 class="post-title">奥林匹亚的晚宴 Catharsis · B&#39;s-LOG 2027 年展望</h2>
+      <article class="post-article">
+          《B’s-LOG》2027 年 2 月號於 2026 年 12 月 18 日發售。本期特集「クリエイター陣が振り返る2026＆今年の漢字1文字」第 25 頁刊載《奧林匹亞的晚宴 Catharsis》導演渡邊渡的訪談。點擊圖中的藍點可閱讀繁中譯文。
+購買雜誌 · Amazon 日本 Kindle 版
+
+
+
+
+譯譯譯
+
+
+
+我們於 2026 年 4 月 25 日至 5 月 17 日舉辦了展示會活動「オランピアソワレ -天供島の桜便り-」。還記得當時為了這次展示會，必須準備的素材相當多，辛苦程度幾乎與製作遊戲不相上下。展示會舉辦期間，我也以工作人員的身分從旁協助，對我而言是一次很好的經驗。
+
+
+
+《
+      </article>
+    </div>
+  </div>
+</div>
+      <div class="post-wrapper">
+  <div class="post-wrap left" data-aos="fade-up">
+      <a class="post-link" href="/posts/2025/11/27/olympia-cast-interview-20251127/" aria-label="奥林匹亚的晚宴 Catharsis · 六位聲優訪談" title="奥林匹亚的晚宴 Catharsis · 六位聲優訪談"></a>
+    <div class="post-cover left">
+        <img data-src="/custom/images/covers/olympia-cast-interview-20251127.webp" data-sizes="auto" alt="奥林匹亚的晚宴 Catharsis · 六位聲優訪談" class="lazyload">
+    </div>
+    <div class="post-info">
+      <div class="post-meta">
+        <span><span class="icon-calendar"></span>2025-11-27</span>
+        <span><span class="icon-pencil"></span>15.1k 字</span>
+        <span><span class="icon-clock"></span>51 分钟</span>
+      </div>
+      <h2 class="post-title">奥林匹亚的晚宴 Catharsis · 六位聲優訪談</h2>
+      <article class="post-article">
+          2025 年 11 月 27 日，日版官網 SPECIAL 公開六位主要角色聲優的訪談。訪問圍繞錄音心得、續篇角色的變化、演繹細節、角色魅力、作品看點以及給玩家的寄語。
+官網聲優訪談
+以下收錄官方公開的全部 36 組問答，支援一鍵切換「繁體中文 &#x2F; 中日雙語 &#x2F; 日文原文」。
+      </article>
+    </div>
+  </div>
+</div>
+      <div class="post-wrapper">
+  <div class="post-wrap right" data-aos="fade-up">
+      <a class="post-link" href="/posts/2025/11/27/olympia-ss-20251127/" aria-label="奥林匹亚的晚宴 Catharsis · 官網 SS（ヒムカ＆朱砂）" title="奥林匹亚的晚宴 Catharsis · 官網 SS（ヒムカ＆朱砂）"></a>
+    <div class="post-cover right">
+        <img data-src="/custom/images/covers/olympia-ss-20251127.webp" data-sizes="auto" alt="奥林匹亚的晚宴 Catharsis · 官網 SS（ヒムカ＆朱砂）" class="lazyload">
+    </div>
+    <div class="post-info">
+      <div class="post-meta">
+        <span><span class="icon-calendar"></span>2025-11-27</span>
+        <span><span class="icon-pencil"></span>11.2k 字</span>
+        <span><span class="icon-clock"></span>38 分钟</span>
+      </div>
+      <h2 class="post-title">奥林匹亚的晚宴 Catharsis · 官網 SS（ヒムカ＆朱砂）</h2>
+      <article class="post-article">
+          2025 年 11 月 27 日，日版官網 SPECIAL 公開 ヒムカ＆朱砂 的兩篇短篇故事。
+官網短篇故事列表
+以下收錄官方公開的完整內容，支援一鍵切換「繁體中文 &#x2F; 中日雙語 &#x2F; 日文原文」。內容涉及前作與續篇設定。
+      </article>
+    </div>
+  </div>
+</div>
+      <div class="post-wrapper">
+  <div class="post-wrap left" data-aos="fade-up">
+      <a class="post-link" href="/posts/2025/10/23/olympia-ss-20251023/" aria-label="奥林匹亚的晚宴 Catharsis · 官網 SS（天草四郎時貞＆縁）" title="奥林匹亚的晚宴 Catharsis · 官網 SS（天草四郎時貞＆縁）"></a>
+    <div class="post-cover left">
+        <img data-src="/custom/images/covers/olympia-ss-20251023.webp" data-sizes="auto" alt="奥林匹亚的晚宴 Catharsis · 官網 SS（天草四郎時貞＆縁）" class="lazyload">
+    </div>
+    <div class="post-info">
+      <div class="post-meta">
+        <span><span class="icon-calendar"></span>2025-10-23</span>
+        <span><span class="icon-pencil"></span>10.6k 字</span>
+        <span><span class="icon-clock"></span>36 分钟</span>
+      </div>
+      <h2 class="post-title">奥林匹亚的晚宴 Catharsis · 官網 SS（天草四郎時貞＆縁）</h2>
+      <article class="post-article">
+          2025 年 10 月 23 日，日版官網 SPECIAL 公開 天草四郎時貞＆縁 的兩篇短篇故事。
+官網短篇故事列表
+以下收錄官方公開的完整內容，支援一鍵切換「繁體中文 &#x2F; 中日雙語 &#x2F; 日文原文」。內容涉及前作與續篇設定。
+      </article>
+    </div>
+  </div>
+</div>
+      <div class="post-wrapper">
+  <div class="post-wrap right" data-aos="fade-up">
+      <a class="post-link" href="/posts/2025/09/25/olympia-ss-20250925/" aria-label="奥林匹亚的晚宴 Catharsis · 官網 SS（玄葉＆璃空）" title="奥林匹亚的晚宴 Catharsis · 官網 SS（玄葉＆璃空）"></a>
+    <div class="post-cover right">
+        <img data-src="/custom/images/covers/olympia-ss-20250925.webp" data-sizes="auto" alt="奥林匹亚的晚宴 Catharsis · 官網 SS（玄葉＆璃空）" class="lazyload">
+    </div>
+    <div class="post-info">
+      <div class="post-meta">
+        <span><span class="icon-calendar"></span>2025-09-25</span>
+        <span><span class="icon-pencil"></span>10.1k 字</span>
+        <span><span class="icon-clock"></span>34 分钟</span>
+      </div>
+      <h2 class="post-title">奥林匹亚的晚宴 Catharsis · 官網 SS（玄葉＆璃空）</h2>
+      <article class="post-article">
+          2025 年 9 月 25 日，日版官網 SPECIAL 公開 玄葉＆璃空 的兩篇短篇故事。
+官網短篇故事列表
+以下收錄官方公開的完整內容，支援一鍵切換「繁體中文 &#x2F; 中日雙語 &#x2F; 日文原文」。內容涉及前作與續篇設定。
+      </article>
+    </div>
+  </div>
+</div>
+  <nav id="page-nav" aria-label="Pagination navigation" data-aos="fade-up">
+    <a class="extend prev" rel="prev" href="/">&laquo; 上一页</a><a class="page-number" href="/">1</a><span class="page-number current">2</span>
+  </nav>
+
+</section>
+        </div>
+        <footer id="footer" aria-label="Site footer">
+  <div style="width: 100%; overflow: hidden">
+    <div class="footer-line"></div>
+  </div>
+  <div id="footer-info">
+    <div>
+      <span class="icon-copyright"></span>
+        2026-2027
+        &nbsp;
+      square
+    </div>
+      <div>
+        基于&nbsp;<a href="https://hexo.io/" rel="noopener nofollow noreferrer" target="_blank">Hexo</a>&nbsp;
+        Theme.<a href="https://github.com/D-Sketon/hexo-theme-reimu" rel="noopener nofollow noreferrer" target="_blank">Reimu</a>
+      </div>
+      <div>
+        <span class="icon-brush"></span>
+        81k
+        &nbsp;|&nbsp;
+        <span class="icon-coffee"></span>
+        04:43
+      </div>
+  </div>
+</footer>
+
+        <div id="mask" class="hide"></div>
+      </div>
+      <nav id="mobile-nav" aria-label="Mobile navigation">
+  <div class="sidebar-wrap">
+      <div class="sidebar-author">
+  <img data-src="/avatar/square-avatar.webp" data-sizes="auto" alt="square" class="lazyload">
+  <div class="sidebar-author-name">square</div>
+  <div class="sidebar-description">记录生活、游戏与技术的个人博客。</div>
+</div>
+<div class="sidebar-state">
+  <div class="sidebar-state-article">
+    <div>文章</div>
+    <div class="sidebar-state-number">18</div>
+  </div>
+  <div class="sidebar-state-category">
+    <div>分类</div>
+    <div class="sidebar-state-number">2</div>
+  </div>
+  <div class="sidebar-state-tag">
+    <div>标签</div>
+    <div class="sidebar-state-number">8</div>
+  </div>
+</div>
+<div class="sidebar-social" >
+</div>
+<div class="sidebar-menu">
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/" aria-label="首页"></a>
+        <div class="sidebar-menu-link">首页</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/archives/" aria-label="归档"></a>
+        <div class="sidebar-menu-link">归档</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/categories/" aria-label="分类"></a>
+        <div class="sidebar-menu-link">分类</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/games/" aria-label="作品手记"></a>
+        <div class="sidebar-menu-link">作品手记</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/about/" aria-label="关于"></a>
+        <div class="sidebar-menu-link">关于</div>
+      </div>
+</div>
+
+  </div>
+</nav>
+
+    </div>
+    
+<script src="https://npm.webcache.cn/lazysizes@5.3.2/lazysizes.min.js" integrity="sha384-3gT&#x2F;vsepWkfz&#x2F;ff7PpWNUeMzeWoH3cDhm&#x2F;A8jM7ouoAK0&#x2F;fP&#x2F;9bcHHR5kHq2nf+e" crossorigin="anonymous"></script>
+
+
+<script src="https://npm.webcache.cn/clipboard@2.0.11/dist/clipboard.min.js" integrity="sha384-J08i8An&#x2F;QeARD9ExYpvphB8BsyOj3Gh2TSh1aLINKO3L0cMSH2dN3E22zFoXEi0Q" crossorigin="anonymous"></script>
+
+
+
+
+<script src="/js/script.js"></script>
+
+
+
+
+<script src="/js/pjax_script.js" data-pjax></script>
+
+
+
+
+
+
+
+
+
+<div id="lazy-script">
+  <div>
+  </div>
+</div>
+
+
+  <script>
+    console.log(String.raw`%c 
+ ______     ______     __     __    __     __  __    
+/\  == \   /\  ___\   /\ \   /\ "-./  \   /\ \/\ \   
+\ \  __<   \ \  __\   \ \ \  \ \ \-./\ \  \ \ \_\ \  
+ \ \_\ \_\  \ \_____\  \ \_\  \ \_\ \ \_\  \ \_____\ 
+  \/_/ /_/   \/_____/   \/_/   \/_/  \/_/   \/_____/ 
+                                                  
+`,'color: #ff5252;')
+    console.log('%c Theme.Reimu v' + '1.12.7' + ' %c https://github.com/D-Sketon/hexo-theme-reimu ', 'color: white; background: #ff5252; padding:5px 0;', 'padding:4px;border:1px solid #ff5252;')
+  </script>
+  
+
+
+
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then((registrations) => {
+      for (let registration of registrations) {
+        registration.unregister();
+      }
+    });
+  }
+</script>
+
+
+
+
+      <script src="/custom/sunset.js" defer></script><script src="/custom/square-navigation.js?v=4" defer></script><script src="/custom/pointer-effects.js" defer></script><script src="/custom/profile-contacts.js?v=3" defer></script><script src="/custom/photo-viewer.js" defer></script><script src="/custom/magazine-hotspots.js?v=7" defer></script>
+  </body>
+  </html>

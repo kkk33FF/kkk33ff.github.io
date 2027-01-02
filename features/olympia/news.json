@@ -66,12 +66,40 @@
     "url": "https://www.otomate.jp/olympia/catharsis/info/"
   },
   {
-    "id": "jp4",
+    "id": "jp-ss-20251127",
     "date": "2025-11-27",
     "source": "官网",
-    "title": "朱砂与ヒムカ短篇公开",
-    "text": "官网同时更新了声优访谈。",
-    "url": "https://www.otomate.jp/olympia/catharsis/special/?page=ss"
+    "title": "【官网 SS】ヒムカ＆朱砂 的短篇公开",
+    "text": "官網 SPECIAL 公開《疎まれし男の祈り》與《呪われし男の希望》，站內收錄標題圖及日文原文。",
+    "url": "https://www.otomate.jp/olympia/catharsis/special/?page=ss",
+    "article": "/posts/2025/11/27/olympia-ss-20251127/"
+  },
+  {
+    "id": "jp-cast-interview-20251127",
+    "date": "2025-11-27",
+    "source": "官网",
+    "title": "【声优访谈】六位主要角色声优访谈公开",
+    "text": "日版官网公开松岡禎丞、杉田智和、島﨑信長、上村祐翔、内田雄馬及堀江瞬的访谈，站内收录全部 36 组问答。",
+    "url": "https://www.otomate.jp/olympia/catharsis/special/?page=comment",
+    "article": "/posts/2025/11/27/olympia-cast-interview-20251127/"
+  },
+  {
+    "id": "jp-ss-20251023",
+    "date": "2025-10-23",
+    "source": "官网",
+    "title": "【官网 SS】天草四郎時貞＆縁 的短篇公开",
+    "text": "官網 SPECIAL 公開《為し得ない男の悲嘆》與《謀られし男の憂苦》，站內收錄標題圖及日文原文。",
+    "url": "https://www.otomate.jp/olympia/catharsis/special/?page=ss",
+    "article": "/posts/2025/10/23/olympia-ss-20251023/"
+  },
+  {
+    "id": "jp-ss-20250925",
+    "date": "2025-09-25",
+    "source": "官网",
+    "title": "【官网 SS】玄葉＆璃空 的短篇公开",
+    "text": "官網 SPECIAL 公開《虐げられし男の矜持》與《望まれし男の嫉妬》，站內收錄標題圖及日文原文。",
+    "url": "https://www.otomate.jp/olympia/catharsis/special/?page=ss",
+    "article": "/posts/2025/09/25/olympia-ss-20250925/"
   },
   {
     "id": "jp5",

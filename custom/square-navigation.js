@@ -10,7 +10,7 @@
     item.textContent = label;
     item.href = href;
     const url = new URL(href, location.origin);
-    if (url.pathname === location.pathname && url.search === location.search) item.setAttribute("aria-current", "page");
+    if (url.pathname === location.pathname && url.search === location.search && (!url.hash || url.hash === location.hash)) item.setAttribute("aria-current", "page");
     return item;
   };
   function group(label, links) {
@@ -30,8 +30,9 @@
     link("首页", "/"),
     group("清单", [["一般向", "/games/general/"], ["视觉小说", "/games/visual-novels/"], ["影视", "/games/films/"], ["书籍", "/games/books/"]]),
     group("列表", [["汉化列表", "/translations/"]]),
+    group("资讯", [["时间线", "/timeline/#promotion"], ["游戏专题", "/features/"]]),
     link("杂谈", "/archives/"),
-    group("关于", [["关于", "/about/"], ["文章时间线", "/timeline/"], ["宣传时间线", "/timeline/#promotion"]])
+    group("关于", [["关于", "/about/"], ["文章时间线", "/timeline/#articles"]])
   );
   document.addEventListener("click", event => {
     if (!nav.contains(event.target)) for (const item of nav.querySelectorAll("details[open]")) item.open = false;
